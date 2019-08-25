@@ -1,0 +1,10 @@
+<% flash.each do |type, message| %>
+  <div class="alert <%= bootstrap_class_for(type) %> alert-dismissible fade show p-0" role='alert'>
+    <div class='container position-relative text-center py-3'>
+      <button type='button' class='close js-close-alert my-1' data-dismiss='alert' aria-label='Close'>
+        <span aria-hidden='true'>&times;</span>
+      </button>
+      <%= message %>
+    </div>
+  </div>
+<% end %>

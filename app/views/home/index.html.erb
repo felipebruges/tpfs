@@ -1,0 +1,23 @@
+<div class="card">
+
+  <h1>TRILOGY COLOMBIA</h1>
+
+  <table class="table table-striped mb-0 table-items">
+    <thead>
+      <tr>
+        <th scope="col">Número</th>
+        <th scope="col">Subtotal</th>
+        <th scope="col">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @quots.each do |quot|%>
+        <tr>
+          <td><%= quot.num %></td>
+          <td><%= quot.sub_total %></td>
+          <td><%= quot.total %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

@@ -8,9 +8,10 @@
     <%= csp_meta_tag %>
     <%= stylesheet_link_tag 'application', media: 'all' %>
     <%= javascript_include_tag 'application' %>
-    <%#= favicon_link_tag 'favicon.png' %>
+    <%= favicon_link_tag 'favicon.png' %>
   </head>
   <body>
+    <%= render 'layouts/header' if user_signed_in? %>
     <%= render 'layouts/flash_messages' -%>
     <div class='container min-h-100 py-4'>
       <%= yield %>

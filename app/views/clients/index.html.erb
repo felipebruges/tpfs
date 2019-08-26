@@ -1,0 +1,21 @@
+<div class="card">
+
+  <h1>TRILOGY COLOMBIA</h1>
+
+  <table class="table table-striped mb-0 table-items">
+    <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Email</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @clients.each do |client|%>
+        <tr>
+          <td><%= client.id %></td>
+          <td><%= client.email %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

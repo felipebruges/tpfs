@@ -10,11 +10,30 @@
     <%= javascript_include_tag 'application' %>
     <%= favicon_link_tag 'favicon.png' %>
   </head>
-  <body>
-    <%= render 'layouts/header' if user_signed_in? %>
-    <%= render 'layouts/flash_messages' -%>
-    <div class='container min-h-100 py-4'>
-      <%= yield %>
-    </div>
-  </body>
+  <% if user_signed_in? %>
+    <body class='app-inside'>
+      <%= render 'layouts/header' if user_signed_in? %>
+      <%= render 'layouts/flash_messages' -%>
+      <div class='container min-h-100 py-4'>
+        <%= yield %>
+      </div>
+    </body>
+  <% else %>
+    <body class='app-outside'>
+      <div class='bg-overlay'></div>
+      <%= render 'layouts/flash_messages' -%>
+      <div class='container min-h-100'>
+        <div class='row'>
+          <div class='col-lg-3'></div>
+          <div class='col-lg-6'>
+            <div class='text-center p-5'>
+              <%= link_to image_tag('trilogy-logo-w.png', class: 'img-fluid'), root_path %>
+            </div>
+            <%= yield %>
+          </div>
+          <div class='col-lg-3'></div>
+        </div>
+      </div>
+    </body>
+  <% end %>
 </html>

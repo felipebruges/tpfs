@@ -12,4 +12,30 @@
  *
  */
 
-$primary: #0079c2;
+ $primary: #720000;
+ $primary-darker: #3d0000;
+
+@import "bootstrap";
+
+.app-outside {
+  background: image-url('intro-bg.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+.bg-overlay {
+  background: linear-gradient(180deg, $primary 37%, $primary-darker 95%);
+  opacity: 0.67;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.alert {
+  border-radius: 0;
+}
+
+.devise-error-message-box {
+  .close { color: inherit; }
+  .alert-heading { font-size: 1em; }
+}

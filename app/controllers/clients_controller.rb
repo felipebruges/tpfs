@@ -1,8 +1,60 @@
 class ClientsController < ApplicationController
+  add_breadcrumb 'Clientes', :clients_url
+  before_action :get_client, only: %i[show edit update destroy]
+
   def index
-    @clients = [
-      OpenStruct.new({id: 1, email: 2}),
-      OpenStruct.new({id: 10, sub_total: 10})
-    ]
+    @clients = Client.order(:created_at).page(params[:page]).per(params[:per])
+  end
+
+  def show
+    add_breadcrumb @client.full_name, :client_url
+  end
+
+  def new
+    @client = Client.new
+  end
+
+  def create
+    @client = Client.new(client_params)
+
+    if @client.save
+      redirect_to @client, notice: 'Cliente creado exitósamente.'
+    else
+      render action: 'new'
+    end
+  end
+
+  def edit
+    @edit_action = true
+  end
+
+  def update
+    if @client.update_attributes(client_params)
+      redirect_to @client, notice: 'Cliente actualizado exitósamente.'
+    else
+      render action: 'edit'
+    end
+  end
+
+  def destroy
+    @client.destroy
+    redirect_to clients_url, notice: 'Cliente eliminado exitósamente.'
+  end
+
+  private
+
+  def get_client
+    @client ||= Client.find(params[:id])
+  end
+
+  def client_params
+    params.require(:client).permit(
+      :first_names,
+      :last_names,
+      :email,
+      :document_id,
+      :phone,
+      :health_provider
+    )
   end
 end

@@ -3,9 +3,8 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby '2.5.1'
 
-# gem 'breadcrumbs_on_rails', '~> 3.0.1'               # breadcrumbs helper
-# gem 'figaro', '~> 1.1.1'                             # app credentials
-# gem 'font-awesome-rails', '~> 4.7.0.5'               # icon library
+gem 'breadcrumbs_on_rails', '~> 3.0.1'               # breadcrumbs helper
+gem 'font-awesome-sass', '~> 5.9.0'                  # icon library
 gem 'activeadmin', '~> 2.2.0'                        # admin framework
 gem 'devise', '~> 4.7.0'                             # user authentication
 gem 'devise-bootstrap-views', '~> 1.1.0'             # Bootstrap'd devise views

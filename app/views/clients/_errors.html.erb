@@ -1,0 +1,18 @@
+<div class='m-4'>
+    <div class='card border-danger'>
+      <div class='card-header bg-danger text-white'>
+        <strong>
+          <%= pluralize(errors.count, 'errores') %>
+          no permitieron guardar los cambios:
+        </strong>
+      </div>
+      <ul class='mb-0 list-group list-group-flush'>
+        <% errors.full_messages.each do |message| %>
+          <li class='list-group-item border-danger text-danger'>
+            <strong><%= message %></strong>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+
+</div>

@@ -15,6 +15,10 @@
       <%= render 'layouts/header' if user_signed_in? %>
       <%= render 'layouts/flash_messages' -%>
       <div class='container min-h-100 py-4'>
+        <div class='breadcrumb-wrapper position-relative'>
+          <%= render_breadcrumbs builder: BootstrapBreadcrumbsBuilder %>
+          <%= render partial: "#{controller.controller_name}/resource_actions" %>
+        </div>
         <%= yield %>
       </div>
     </body>

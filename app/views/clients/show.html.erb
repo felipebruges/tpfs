@@ -1,0 +1,31 @@
+<div class='card'>
+  <div class="card-header">
+    <h2><%= @client.full_name %></h2>
+  </div>
+  <ul class='list-group list-group-flush'>
+    <li class='list-group-item'>
+      <strong>Nombres:</strong>
+      <%= @client.first_names %>
+    </li>
+    <li class='list-group-item'>
+      <strong>Apellidos:</strong>
+      <%= @client.last_names %>
+    </li>
+    <li class='list-group-item'>
+      <strong>Email:</strong>
+      <%= mail_to @client.email %>
+    </li>
+    <li class='list-group-item'>
+      <strong>Documento:</strong>
+      <%= @client.document_id %>
+    </li>
+    <li class='list-group-item'>
+      <strong>Teléfono:</strong>
+      <%= @client.phone %>
+    </li>
+    <li class='list-group-item'>
+      <strong>Entidad de Salud:</strong>
+      <%= @client.health_provider %>
+    </li>
+  </ul>
+</div>

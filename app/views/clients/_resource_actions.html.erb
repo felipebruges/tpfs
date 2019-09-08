@@ -1,0 +1,8 @@
+<% button_class = 'btn btn-outline-primary btn-sm btn-resource-action' %>
+
+<% if params[:action] == 'index' %>
+  <%= link_to 'Nuevo Cliente', new_client_path, class: button_class %>
+<% elsif params[:action] == 'show' %>
+  <%= link_to 'Editar Cliente', edit_client_path, class: button_class %>
+<% end %>
+

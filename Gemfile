@@ -14,6 +14,7 @@ gem 'jquery-rails', '~> 4.3.5'                       # jQuery with Rails
 gem 'pg', '>= 0.18', '< 2.0'                         # PostgreSQL
 gem 'puma', '~> 3.12.1'                              # app server
 gem 'rails', '~> 5.2.3'                              # Ruby on Rails !
+# gem 'rails-controller-testing'
 gem 'sassc-rails', '~> 2.1.2'                        # Sass (C implementation) for CSS
 gem 'uglifier', '>= 1.3.0'                           # compressor for JavaScript assets
 

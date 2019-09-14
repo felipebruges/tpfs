@@ -16,6 +16,7 @@ class Client < ApplicationRecord
   private
 
   def format_attributes
+    return if first_names.blank? || last_names.blank? || document_id.blank?
     self.first_names = first_names.squish.downcase.titleize
     self.last_names = last_names.squish.downcase.titleize
     self.document_id = document_id.squish

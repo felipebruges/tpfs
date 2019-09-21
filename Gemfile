@@ -3,13 +3,14 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby '2.5.1'
 
-gem 'breadcrumbs_on_rails', '~> 3.0.1'               # breadcrumbs helper
-gem 'font-awesome-sass', '~> 5.9.0'                  # icon library
 gem 'activeadmin', '~> 2.2.0'                        # admin framework
-gem 'devise', '~> 4.7.0'                             # user authentication
-gem 'devise-bootstrap-views', '~> 1.1.0'             # Bootstrap'd devise views
+gem 'breadcrumbs_on_rails', '~> 3.0.1'               # breadcrumbs helper
 gem 'bootsnap', '>= 1.1.0', require: false           # reduces boot times through caching
 gem 'bootstrap', '~> 4.3.1'                          # front end framework
+gem 'cocoon', '~> 1.2.14'                            # nested forms
+gem 'devise', '~> 4.7.0'                             # user authentication
+gem 'devise-bootstrap-views', '~> 1.1.0'             # Bootstrap'd devise views
+gem 'font-awesome-sass', '~> 5.9.0'                  # icon library
 gem 'jquery-rails', '~> 4.3.5'                       # jQuery with Rails
 gem 'pg', '>= 0.18', '< 2.0'                         # PostgreSQL
 gem 'puma', '~> 3.12.1'                              # app server

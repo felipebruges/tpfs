@@ -1,0 +1,31 @@
+<div class='table-responsive'>
+  <table class='table table-striped table-bordered table-hover table-items'>
+    <caption class='text-center'>
+      <small><%= page_entries_info(@trainers) %></small>
+    </caption>
+    <thead>
+      <tr>
+        <th scope='col'>Nombre</th>
+        <th scope='col'>Email</th>
+        <th scope='col'>Documento</th>
+        <th scope='col'>Teléfono</th>
+        <th scope='col'></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @trainers.each do |trainer|%>
+        <tr>
+          <td><%= link_to trainer.full_name, trainer_path(trainer) %></td>
+          <td><%= mail_to trainer.email %></td>
+          <td><%= trainer.document_id %></td>
+          <td><%= trainer.phone %></td>
+          <td class='text-center'>
+            <%= link_to icon('fas', 'user-edit'), edit_trainer_path(trainer), title: 'Edit' %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<%= paginate @trainers %>

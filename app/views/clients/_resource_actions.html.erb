@@ -1,8 +1,12 @@
 <% button_class = 'btn btn-outline-primary btn-sm btn-resource-action' %>
 
 <% if params[:action] == 'index' %>
-  <%= link_to 'Nuevo Cliente', new_client_path, class: button_class %>
+  <%= link_to new_client_path, class: button_class do %>
+    <%= icon 'fas', 'user-plus' %>&nbsp; Nuevo Cliente
+  <% end %>
 <% elsif params[:action] == 'show' %>
-  <%= link_to 'Editar Cliente', edit_client_path, class: button_class %>
+  <%= link_to edit_client_path, class: button_class do %>
+    <%= icon 'fas', 'user-edit' %>&nbsp; Editar Cliente
+  <% end %>
 <% end %>
 

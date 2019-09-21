@@ -1,0 +1,37 @@
+<div class='card nested-fields m-4'>
+  <div class='card-header'>
+    <% confirm_message = "Confirmar eliminar Referencia #{f.object.full_name}?" %>
+    <%= link_to_remove_association f,
+      data: (f.object.new_record? ? nil : {confirm: confirm_message}),
+      class: 'btn btn-outline-secondary btn-sm' do
+    %>
+      <% icon 'fas', 'times' %>
+    <% end %>
+  </div>
+  <div class='form-group p-4 m-0'>
+    <strong><%= f.label :kind, 'Tipo de referencia:' %></strong>
+    <%= f.select(
+      :kind,
+      options_for_select(
+        TrainerReference.kind_options,
+        selected: f.object.new_record? ? nil : f.object.kind
+      ),
+      {},
+      class: 'custom-select'
+    ) %>
+  </div>
+  <div class='row px-4 pt-4 pb-2'>
+    <div class='form-group col-md-6'>
+      <strong><%= f.label :first_names, '* Nombres:' %></strong>
+      <%= f.text_field :first_names, class: 'form-control' %>
+    </div>
+    <div class='form-group col-md-6'>
+      <strong><%= f.label :last_names, '* Apellidos:' %></strong>
+      <%= f.text_field :last_names, class: 'form-control' %>
+    </div>
+  </div>
+  <div class='form-group p-4 m-0'>
+    <strong><%= f.label :phone, '* Teléfono:' %></strong>
+    <%= f.telephone_field :phone, class: 'form-control' %>
+  </div>
+</div>

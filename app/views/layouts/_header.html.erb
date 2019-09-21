@@ -28,15 +28,29 @@
           aria-haspopup='true'
           aria-expanded='false'
         >
-          <%= current_user.email %>
+          <%= icon('fas fa-sm', 'user-circle') %>&nbsp; <%= current_user.email %>
         </a>
         <div class='dropdown-menu' aria-labelledby='navbarDropdownMenuLink'>
           <%= link_to(
-            'Cerrar sesión',
+            clients_path,
+            class: "dropdown-item #{'active' if controller.controller_name == 'clients'}"
+          ) do %>
+            <%= icon('fas fa-sm', 'user') %>&nbsp; Clientes
+          <% end %>
+          <%= link_to(
+            trainers_path,
+            class: "dropdown-item #{'active' if controller.controller_name == 'trainers'}"
+          ) do %>
+            <%= icon('fas fa-sm', 'user-ninja') %>&nbsp; Entrenadores
+          <% end %>
+          <div class="dropdown-divider"></div>
+          <%= link_to(
             destroy_user_session_path,
             class: 'dropdown-item',
             method: :delete
-          ) %>
+          ) do %>
+            <%= icon('fas fa-sm', 'sign-out-alt') %>&nbsp; Cerrar sesión
+          <% end %>
         </div>
       </div>
     </div>

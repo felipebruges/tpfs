@@ -9,6 +9,8 @@ RSpec.describe Client, type: :model do
 
     it { is_expected.to validate_uniqueness_of(:email) }
     it { is_expected.to validate_uniqueness_of(:document_id) }
+
+    it { is_expected.to belong_to(:trainer).optional }
   end
 
   describe '#full_name' do

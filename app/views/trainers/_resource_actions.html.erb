@@ -1,0 +1,12 @@
+<% button_class = 'btn btn-outline-primary btn-sm btn-resource-action' %>
+
+<% if params[:action] == 'index' %>
+  <%= link_to new_trainer_path, class: button_class do %>
+    <%= icon 'fas', 'user-plus' %>&nbsp; Nuevo Entrenador
+  <% end %>
+<% elsif params[:action] == 'show' %>
+  <%= link_to edit_trainer_path, class: button_class do %>
+    <%= icon 'fas', 'user-edit' %>&nbsp; Editar Entrenador
+  <% end %>
+<% end %>
+

@@ -1,23 +1,23 @@
 <%= form_with model: client, local: true do |f| %>
 
-  <%= render 'errors', errors: client.errors if client.errors.any? %>
+  <%= render 'layouts/errors', errors: client.errors if client.errors.any? %>
 
   <div class='row px-4 pt-4 pb-2'>
     <div class='form-group col-md-6'>
-      <strong><%= f.label :first_names, 'Nombres:' %></strong>
+      <strong><%= f.label :first_names, '* Nombres:' %></strong>
       <%= f.text_field :first_names, class: 'form-control' %>
     </div>
     <div class='form-group col-md-6'>
-      <strong><%= f.label :last_names, 'Apellidos:' %></strong>
+      <strong><%= f.label :last_names, '* Apellidos:' %></strong>
       <%= f.text_field :last_names, class: 'form-control' %>
     </div>
   </div>
   <div class='form-group p-4 m-0'>
-    <strong><%= f.label :email %></strong>
+    <strong><%= f.label :email, '* Email:' %></strong>
     <%= f.email_field :email, class: 'form-control' %>
   </div>
   <div class='form-group p-4 m-0'>
-    <strong><%= f.label :document_id, 'Documento:' %></strong>
+    <strong><%= f.label :document_id, '* Documento:' %></strong>
     <%= f.text_field :document_id, class: 'form-control' %>
   </div>
 
@@ -30,27 +30,30 @@
     <%= f.text_field :health_provider, class: 'form-control' %>
   </div>
 
-  <div class='row p-4'>
-    <div class="form-group col-md-4 <%= @edit_action ? 'offset-md-2' : 'offset-md-4' %>">
-      <%= button_tag type: :submit, class: 'btn btn-primary btn-block' do %>
-        <% if @edit_action %>
-          <%= icon 'fas', 'user-check' %>&nbsp; Guardar
-        <% else %>
-          <%= icon 'fas', 'user-plus' %>&nbsp; Crear
-        <% end %>
-      <% end %>
-    </div>
-    <% if @edit_action %>
-      <div class='form-group col-md-4'>
-        <%= link_to(
-          client_path(client),
-          method: :delete,
-          data: { confirm: "Confirmar eliminar a #{client.full_name}?" },
-          class: 'btn btn-secondary btn-block'
-        ) do %>
-          <%= icon('fas', 'user-slash') %>&nbsp; Eliminar
+  <div class='card-footer'>
+    <div class='row'>
+      <% column_offset = @edit_action ? 'offset-md-2' : 'offset-md-4' %>
+      <div class="form-group mb-0 py-3 col-md-4 <%= column_offset %>">
+        <%= button_tag type: :submit, class: 'btn btn-primary btn-block' do %>
+          <% if @edit_action %>
+            <%= icon 'fas', 'user-check' %>&nbsp; Guardar
+          <% else %>
+            <%= icon 'fas', 'user-plus' %>&nbsp; Crear
+          <% end %>
         <% end %>
       </div>
-    <% end %>
+      <% if @edit_action %>
+        <div class='form-group mb-0 py-3 col-md-4'>
+          <%= link_to(
+            client_path(client),
+            method: :delete,
+            data: { confirm: "Confirmar eliminar Cliente #{client.full_name}?" },
+            class: 'btn btn-secondary btn-block'
+          ) do %>
+            <%= icon 'fas', 'user-slash' %>&nbsp; Eliminar
+          <% end %>
+        </div>
+      <% end %>
+    </div>
   </div>
 <% end %>

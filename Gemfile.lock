@@ -81,6 +81,7 @@ GEM
       activesupport (>= 3.0.0)
       uniform_notifier (~> 1.11)
     byebug (11.0.1)
+    cocoon (1.2.14)
     coderay (1.1.2)
     colorize (0.8.1)
     concurrent-ruby (1.1.5)
@@ -312,6 +313,7 @@ DEPENDENCIES
   brakeman
   breadcrumbs_on_rails (~> 3.0.1)
   bullet (~> 6.0.2)
+  cocoon (~> 1.2.14)
   devise (~> 4.7.0)
   devise-bootstrap-views (~> 1.1.0)
   factory_bot_rails (~> 5.0.2)

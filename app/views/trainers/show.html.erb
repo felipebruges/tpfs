@@ -1,0 +1,59 @@
+<div class='card'>
+  <div class='card-header'>
+    <h2><%= @trainer.full_name %></h2>
+  </div>
+  <ul class='list-group list-group-flush'>
+    <li class='list-group-item'>
+      <strong>Nombres:</strong>
+      <%= @trainer.first_names %>
+    </li>
+    <li class='list-group-item'>
+      <strong>Apellidos:</strong>
+      <%= @trainer.last_names %>
+    </li>
+    <li class='list-group-item'>
+      <strong>Email:</strong>
+      <%= mail_to @trainer.email %>
+    </li>
+    <li class='list-group-item'>
+      <strong>Documento:</strong>
+      <%= @trainer.document_id %>
+    </li>
+    <li class='list-group-item'>
+      <strong>Teléfono:</strong>
+      <%= @trainer.phone %>
+    </li>
+  </ul>
+</div>
+
+<% @trainer.trainer_references.each_slice(2) do |references| %>
+  <div class='row'>
+    <% references.each do |reference| %>
+      <div class='col-md-6 mt-4'>
+        <div class='card'>
+          <div class='card-header'>
+            <h2><%= reference.full_name %></h2>
+          </div>
+          <ul class='list-group list-group-flush'>
+            <li class='list-group-item'>
+              <strong>Nombres:</strong>
+              <%= reference.first_names %>
+            </li>
+            <li class='list-group-item'>
+              <strong>Apellidos:</strong>
+              <%= reference.last_names %>
+            </li>
+            <li class='list-group-item'>
+              <strong>Teléfono:</strong>
+              <%= reference.phone %>
+            </li>
+            <li class='list-group-item'>
+              <strong>Tipo de referencia:</strong>
+              <%= TrainerReference.kind_options.to_h.key(reference.kind) %>
+            </li>
+          </ul>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

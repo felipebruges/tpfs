@@ -1,0 +1,86 @@
+<%= form_with model: trainer, local: true, html: { autocomplete: 'off' } do |f| %>
+
+  <%= render 'layouts/errors', errors: trainer.errors if trainer.errors.any? %>
+
+  <div class='row px-4 pt-4 pb-2'>
+    <div class='form-group col-md-6'>
+      <strong><%= f.label :first_names, '* Nombres:' %></strong>
+      <%= f.text_field :first_names, class: 'form-control' %>
+    </div>
+    <div class='form-group col-md-6'>
+      <strong><%= f.label :last_names, '* Apellidos:' %></strong>
+      <%= f.text_field :last_names, class: 'form-control' %>
+    </div>
+  </div>
+  <div class='form-group p-4 m-0'>
+    <strong><%= f.label :email, '* Email:' %></strong>
+    <%= f.email_field :email, autocomplete: 'off', class: 'form-control' %>
+  </div>
+  <div class='form-group p-4 m-0'>
+    <strong><%= f.label :document_id, '* Documento:' %></strong>
+    <%= f.text_field :document_id, class: 'form-control' %>
+  </div>
+
+  <div class='form-group p-4 m-0'>
+    <strong><%= f.label :phone, 'Teléfono:' %></strong>
+    <%= f.telephone_field :phone, class: 'form-control' %>
+  </div>
+
+  <% unless @edit_action %>
+    <div class='form-group p-4 m-0'>
+      <strong><%= f.label :password, '* Contraseña:' %></strong>
+      <%= f.password_field :password, autocomplete: 'new-password', class: 'form-control' %>
+    </div>
+
+    <div class='form-group p-4 m-0'>
+      <strong><%= f.label :password_confirmation, '* Confirmar contraseña:' %></strong>
+      <%= f.password_field :password_confirmation, autocomplete: 'off', class: 'form-control' %>
+    </div>
+  <% end %>
+
+  <br>
+
+  <div id='trainer_references'>
+    <%= f.fields_for :trainer_references do |reference| %>
+      <%= render 'trainer_reference_fields', f: reference %>
+    <% end %>
+    <div class='links'>
+      <%= link_to_add_association(
+        f,
+        :trainer_references,
+        class: 'm-4'
+      ) do %>
+        <%= icon 'fas', 'plus' %>&nbsp; Agregar referencia personal o familiar
+      <% end %>
+    </div>
+  </div>
+
+  <br>
+
+  <div class='card-footer'>
+    <div class='row'>
+      <% column_offset = @edit_action ? 'offset-md-2' : 'offset-md-4' %>
+      <div class="form-group mb-0 py-3 col-md-4 <%= column_offset %>">
+        <%= button_tag type: :submit, class: 'btn btn-primary btn-block' do %>
+          <% if @edit_action %>
+            <%= icon 'fas', 'user-check' %>&nbsp; Guardar
+          <% else %>
+            <%= icon 'fas', 'user-plus' %>&nbsp; Crear
+          <% end %>
+        <% end %>
+      </div>
+      <% if @edit_action %>
+        <div class='form-group mb-0 py-3 col-md-4'>
+          <%= link_to(
+            trainer_path(trainer),
+            method: :delete,
+            data: { confirm: "Confirmar eliminar Entrenador #{trainer.full_name}?" },
+            class: 'btn btn-secondary btn-block'
+          ) do %>
+            <%= icon 'fas', 'user-slash' %>&nbsp; Eliminar
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

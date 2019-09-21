@@ -13,6 +13,7 @@
 //= require rails-ujs
 //= require jquery3
 //= require popper
+//= require cocoon
 //= require bootstrap
 //= require activestorage
 //= require_tree .

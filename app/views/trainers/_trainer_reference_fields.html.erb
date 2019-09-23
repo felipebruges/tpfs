@@ -1,9 +1,11 @@
 <div class='card nested-fields m-4'>
-  <div class='card-header'>
-    <% confirm_message = "Confirmar eliminar Referencia #{f.object.full_name}?" %>
+  <div class='card-header text-right p-2'>
+    <% ref_kind = TrainerReference::KIND_OPTIONS.to_h.key(f.object.kind).downcase %>
+    <% ref_name = f.object.full_name %>
+    <% confirm_message = "Confirmar eliminar referencia #{ref_kind} #{ref_name}?" %>
     <%= link_to_remove_association f,
       data: (f.object.new_record? ? nil : {confirm: confirm_message}),
-      class: 'btn btn-outline-secondary btn-sm' do
+      class: 'btn btn-light btn-sm mr-3' do
     %>
       <% icon 'fas', 'times' %>
     <% end %>
@@ -13,7 +15,7 @@
     <%= f.select(
       :kind,
       options_for_select(
-        TrainerReference.kind_options,
+        TrainerReference::KIND_OPTIONS,
         selected: f.object.new_record? ? nil : f.object.kind
       ),
       {},

@@ -7,7 +7,7 @@ class TrainersController < ApplicationController
   end
 
   def show
-    add_breadcrumb @trainer.full_name, :trainer_url
+    add_breadcrumb @trainer.full_name
   end
 
   def new
@@ -25,10 +25,12 @@ class TrainersController < ApplicationController
   end
 
   def edit
+    add_breadcrumb @trainer.full_name
     @edit_action = true
   end
 
   def update
+    add_breadcrumb @client.full_name
     if @trainer.update_attributes(trainer_params)
       redirect_to @trainer, notice: 'Entrenador actualizado exitósamente.'
     else

@@ -1,0 +1,43 @@
+<div class='table-responsive'>
+  <table class='table table-striped table-bordered table-hover table-items'>
+    <caption class='text-center'>
+      <small><%= page_entries_info(@plans) %></small>
+    </caption>
+    <thead>
+      <tr>
+        <th scope='col'>Referencia</th>
+        <th scope='col'>Cliente</th>
+        <th scope='col'>Entrenador</th>
+        <th scope='col'>Expira en</th>
+        <th scope='col'>Sesiones</th>
+        <th scope='col'>Activo</th>
+        <th scope='col'></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @plans.each do |plan|%>
+        <tr>
+          <td><%= link_to plan.reference, training_session_plan_path(plan) %></td>
+          <td><%= link_to plan.client.full_name, client_path(plan.client) %></td>
+          <td><%= link_to plan.trainer.full_name, trainer_path(plan.trainer) %></td>
+          <td><%= plan.expires_on_with_format %></td>
+          <td class='text-center'>
+            <span
+              class='badge badge-primary'
+            >
+              <%= plan.training_sessions_count %>/<%= plan.training_sessions_limit %>
+            </span>
+          </td>
+          <td class="text-<%= plan.active ? 'success' : 'secondary' %> text-center">
+            <%= plan.active ? icon('far', 'check-circle') : icon('far', 'times-circle') %>
+          </td>
+          <td class='text-center'>
+            <%= link_to icon('fas', 'edit'), edit_training_session_plan_path(plan), title: 'Editar' %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<%= paginate @plans %>

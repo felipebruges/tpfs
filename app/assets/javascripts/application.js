@@ -15,5 +15,82 @@
 //= require popper
 //= require cocoon
 //= require bootstrap
+//= require moment
+//= require tempusdominus-bootstrap-4
 //= require activestorage
 //= require_tree .
+
+// load date(time) pickers
+$(function() {
+  // load training_session_plan.expires_on date picker
+  $('#datetimepicker_expires_on').datetimepicker({
+    format: 'DD/MMM/YYYY',
+    minDate: Date(),
+    // firstDayOfWeek: 'monday'
+  });
+  load_session_datetime_pickers();
+});
+
+// load training_sessions.date_and_time datetime pickers
+function load_session_datetime_pickers() {
+  var disabled_picker_options = {
+    format: 'DD/MMM/YYYY hh:mm A',
+    icons: {
+      time: 'fas fa-clock',
+      date: 'fas fa-calendar-alt'
+    }
+  };
+  var default_picker_options = {...disabled_picker_options, minDate: Date()};
+  $('[id^=datetimepicker_date_and_time_]').each(function(index, element) {
+    if ($(element).find('input').prop('disabled')) {
+      $(element).datetimepicker(disabled_picker_options)
+    } else {
+      $(element).datetimepicker(default_picker_options)
+    }
+  });
+}
+
+// handle nested training sessions when editing plans
+$(function() {
+  function check_to_hide_or_show_add_link() {
+    var sessions_limit = parseInt($('#displayed_sessions_limit').html());
+    if ($('#training_sessions .nested-fields:visible').length == sessions_limit) {
+      $('#training_sessions .links a').hide();
+    } else {
+      $('#training_sessions .links a').show();
+    }
+  }
+
+  function increment_displayed_sessions() {
+    var current_sessions = parseInt($('#displayed_sessions_current').html());
+    $('#displayed_sessions_current').html(current_sessions + 1);
+  }
+
+  function decrement_displayed_sessions() {
+    var current_sessions = parseInt($('#displayed_sessions_current').html());
+    $('#displayed_sessions_current').html(current_sessions - 1);
+  }
+
+  function update_training_session_id() {
+    var coccoon_id = $('.nested-fields:last label').prop('for').match(/\d+/)[0];
+    var current_id = $('.nested-fields:last .input-group.date').prop('id');
+    var new_id = current_id.replace('index_id', coccoon_id);
+    $('#' + current_id).prop('id', new_id);
+    $('#' + new_id + ' input').attr('data-target', '#' + new_id);
+    $('#' + new_id + ' .input-group-append').attr('data-target', '#' + new_id);
+  }
+
+  $('#training_sessions').on('cocoon:after-insert', function() {
+    update_training_session_id();
+    check_to_hide_or_show_add_link();
+    increment_displayed_sessions();
+    load_session_datetime_pickers();
+  });
+
+  $('#training_sessions').on('cocoon:after-remove', function() {
+    check_to_hide_or_show_add_link();
+    decrement_displayed_sessions();
+  });
+
+  check_to_hide_or_show_add_link();
+});

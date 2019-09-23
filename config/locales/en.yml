@@ -59,6 +59,16 @@ en:
         first_names: Nombres de referencia
         last_names: Apellidos de referencia
         phone: Teléfono de referencia
+      training_session_plan:
+        reference: Referencia
+        client: Cliente
+        trainer: Entrenador
+        expires_on: Expira en
+        training_sessions_limit: Número de sesiones
+        training_sessions_date_and_time: Fecha y hora
+      training_session:
+        training_session_plan: Plan
+        date_and_time: Fecha y hora
 
   date:
     abbr_day_names:

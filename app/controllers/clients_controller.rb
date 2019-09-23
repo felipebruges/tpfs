@@ -7,7 +7,7 @@ class ClientsController < ApplicationController
   end
 
   def show
-    add_breadcrumb @client.full_name, :client_url
+    add_breadcrumb @client.full_name
   end
 
   def new
@@ -25,10 +25,12 @@ class ClientsController < ApplicationController
   end
 
   def edit
+    add_breadcrumb @client.full_name
     @edit_action = true
   end
 
   def update
+    add_breadcrumb @client.full_name
     if @client.update_attributes(client_params)
       redirect_to @client, notice: 'Cliente actualizado exitósamente.'
     else

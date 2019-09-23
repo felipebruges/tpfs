@@ -5,7 +5,7 @@ class ApplicationController < ActionController::Base
   private
 
   def resource_not_found
-    flash[:alert] = 'The requested resource was not found.'
+    flash[:alert] = 'El recurso buscado no pudo ser encontrado.'
     redirect_to controller: params[:controller], action: :index
   end
 end

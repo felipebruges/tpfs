@@ -9,4 +9,5 @@ Rails.application.routes.draw do
   root 'clients#index'
 
   resources :trainers
+  resources :training_session_plans
 end

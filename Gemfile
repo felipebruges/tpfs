@@ -7,12 +7,13 @@ gem 'activeadmin', '~> 2.2.0'                        # admin framework
 gem 'breadcrumbs_on_rails', '~> 3.0.1'               # breadcrumbs helper
 gem 'bootsnap', '>= 1.1.0', require: false           # reduces boot times through caching
 gem 'bootstrap', '~> 4.3.1'                          # front end framework
+gem 'bootstrap4-datetime-picker-rails', '~> 0.3.1'   # datepicker input
 gem 'cocoon', '~> 1.2.14'                            # nested forms
 gem 'devise', '~> 4.7.0'                             # user authentication
 gem 'devise-bootstrap-views', '~> 1.1.0'             # Bootstrap'd devise views
 gem 'font-awesome-sass', '~> 5.9.0'                  # icon library
 gem 'jquery-rails', '~> 4.3.5'                       # jQuery with Rails
-gem 'pg', '>= 0.18', '< 2.0'                         # PostgreSQL
+gem 'pg', '~> 1.1.4'                                 # PostgreSQL
 gem 'puma', '~> 3.12.1'                              # app server
 gem 'rails', '~> 5.2.3'                              # Ruby on Rails !
 # gem 'rails-controller-testing'
@@ -29,6 +30,7 @@ group :development, :test do
 end
 
 group :development do
+  gem 'annotate', '~> 2.7.5'                         # annotate models with their attrs
   gem 'brakeman', require: false                     # security analyzer
   gem 'bullet', '~> 6.0.2'                           # warn about N+1 queries
   gem 'fasterer', '~> 0.6.0'                         # code speed analyzer

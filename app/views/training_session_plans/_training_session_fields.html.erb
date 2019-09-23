@@ -1,0 +1,44 @@
+<%# if new record, index_id is replaced with a random unique id (cocoon's) with javascript %>
+<% index_id = f.object.new_record? ? 'index_id' : f.object.id %>
+<% bg_for_card = f.object.date_and_time&.past? ? 'text-gray' : '' %>
+
+<div class='card nested-fields m-4 <%= bg_for_card %>'>
+  <div class='card-header text-right p-2'>
+    <% if f.object.new_record? %>
+      <%= link_to_remove_association f, class: 'btn btn-light btn-sm mr-3' do %>
+        <% icon 'fas', 'times' %>
+      <% end %>
+    <% else %>
+      &nbsp;
+    <% end %>
+  </div>
+  <div class='form-group p-4 m-0'>
+    <strong><%= f.label :date_and_time, '* Fecha y hora:' %></strong>
+    <div class='input-group date' id="datetimepicker_date_and_time_<%= index_id %>" data-target-input='nearest'>
+      <%= f.text_field(
+        :date_and_time,
+        class: 'form-control datetimepicker-input',
+        value: f.object.date_and_time.present? ? f.object.date_and_time_with_format : f.object.default_date_and_time_with_format,
+        data: { target: "#datetimepicker_date_and_time_#{index_id}" },
+        disabled: f.object&.date_and_time&.past?
+      ) %>
+      <div class='input-group-append' data-target="#datetimepicker_date_and_time_<%= index_id %>" data-toggle='datetimepicker'>
+        <span class='input-group-text'><%= icon 'fas', 'calendar-day' %></span>
+      </div>
+    </div>
+  </div>
+  <% if f.object&.date_and_time&.past? %>
+    <div class='form-group p-4 m-0'>
+      <strong><%= f.label :attendance, 'Asistencia:' %></strong>
+      <%= f.select(
+        :attendance,
+        options_for_select(
+          [['Sí asistió', true], ['No asistió', false]],
+          selected: f.object.new_record? ? nil : f.object.attendance
+        ),
+        { include_blank: true },
+        class: 'custom-select')
+      %>
+    </div>
+  <% end %>
+</div>

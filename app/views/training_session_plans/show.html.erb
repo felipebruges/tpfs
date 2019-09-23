@@ -1,0 +1,84 @@
+<div class='card'>
+  <div class='card-header'>
+    <h2><%= @plan.reference %></h2>
+  </div>
+  <ul class='list-group list-group-flush'>
+    <li class='list-group-item'>
+      <strong>Referencia:</strong>
+      <%= @plan.reference %>
+    </li>
+    <li class='list-group-item'>
+      <strong>Cliente:</strong>
+      <%= link_to @plan.client.full_name, client_path(@plan.client) %>
+    </li>
+    <li class='list-group-item'>
+      <strong>Entrenador:</strong>
+      <%= link_to @plan.trainer.full_name, trainer_path(@plan.trainer) %>
+    </li>
+    <li class='list-group-item'>
+      <strong>Expira en:</strong>
+      <%= I18n.localize(@plan.expires_on, format: '%d / %^B / %Y') %>
+    </li>
+    <li class='list-group-item'>
+      <strong>Sesiones:</strong>
+      <span
+        class='badge badge-primary'
+      >
+        <%= @plan.training_sessions_count %>/<%= @plan.training_sessions_limit %>
+      </span>
+    </li>
+    <li class='list-group-item'>
+      <strong>Estado:</strong>
+      <span class="text-<%= @plan.active ? 'success' : 'secondary' %>">
+        <small><strong><%= @plan.active ? 'ACTIVO' : 'INACTIVO' %></strong></small>
+        <%= @plan.active ? icon('far', 'check-circle') : icon('far', 'times-circle') %>
+      </span>
+    </li>
+  </ul>
+</div>
+
+<% session_index = 0 %>
+<% @plan.sessions.each_slice(3) do |sessions| %>
+  <div class='row'>
+    <% sessions.each do |session| %>
+      <% session_index += 1 %>
+      <% colors_for_card = session.date_and_time.past? ? 'text-gray' : '' %>
+      <%  %>
+      <div class='col-md-4 mt-4'>
+        <div class='card <%= colors_for_card %>'>
+          <div class='card-header'>
+            <% session_title = "Sesión ##{session_index}" %>
+            <h2><%= session_title %></h2>
+          </div>
+          <ul class='list-group list-group-flush'>
+            <li class='list-group-item <%= colors_for_card %>'>
+
+              <% if session.date_and_time.past? %>
+                <strike>
+                  <strong>Fecha y hora:</strong>
+                  <%= session.date_and_time_with_format %>
+                </strike>
+              <% else %>
+                <strong>Fecha y hora:</strong>
+                <%= session.date_and_time_with_format %>
+              <% end %>
+            </li>
+            <li class='list-group-item <%= colors_for_card %>'>
+              <strong>Asistencia:</strong>&nbsp;
+              <span class='text-primary'>
+                <% positive_attendance = icon('fas', 'calendar-check', title: 'Sí asistió') %>
+                <% negative_attendance = icon('fas', 'calendar-times', title: 'No asistió') %>
+                <% unknown_attendance = icon('fas', 'calendar', title: 'Por definir') %>
+
+                <% icon_to_show = session.attendance ? positive_attendance : negative_attendance %>
+                <% icon_to_show = unknown_attendance if session.attendance.nil? %>
+
+                <%= icon_to_show %>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

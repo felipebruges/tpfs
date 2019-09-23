@@ -31,19 +31,22 @@
           <%= icon('fas fa-sm', 'user-circle') %>&nbsp; <%= current_user.email %>
         </a>
         <div class='dropdown-menu' aria-labelledby='navbarDropdownMenuLink'>
-          <%= link_to(
-            clients_path,
-            class: "dropdown-item #{'active' if controller.controller_name == 'clients'}"
-          ) do %>
-            <%= icon('fas fa-sm', 'user') %>&nbsp; Clientes
+          <% app_header_items.each do |menu_item| %>
+            <%= link_to(
+              menu_item.path,
+              class: "dropdown-item #{'active' if menu_item.current_controller}"
+            ) do %>
+              <%= icon('fas fa-sm', menu_item.icon) %>&nbsp; <%= menu_item.text %>&nbsp;
+              <% if menu_item.count > 0 %>
+                <span class="badge badge-primary <%= 'badge-light' if menu_item.current_controller %>">
+                  <%= Client.count %>
+                </span>
+              <% end %>
+            <% end %>
           <% end %>
-          <%= link_to(
-            trainers_path,
-            class: "dropdown-item #{'active' if controller.controller_name == 'trainers'}"
-          ) do %>
-            <%= icon('fas fa-sm', 'user-ninja') %>&nbsp; Entrenadores
-          <% end %>
+
           <div class="dropdown-divider"></div>
+
           <%= link_to(
             destroy_user_session_path,
             class: 'dropdown-item',

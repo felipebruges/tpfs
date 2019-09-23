@@ -1,7 +1,21 @@
+# == Schema Information
+#
+# Table name: trainer_references
+#
+#  id          :bigint           not null, primary key
+#  trainer_id  :bigint
+#  first_names :string           not null
+#  last_names  :string           not null
+#  phone       :string           not null
+#  kind        :integer          default("family"), not null
+#  created_at  :datetime         not null
+#  updated_at  :datetime         not null
+#
+
 class TrainerReference < ApplicationRecord
   belongs_to :trainer
   enum kind: { family: 0, personal: 1 }
-  def self.kind_options() [['Familiar', 'family'], ['Personal', 'personal']] end
+  KIND_OPTIONS = [['Familiar', 'family'], ['Personal', 'personal']]
 
   validates_presence_of :kind, :first_names, :last_names, :phone
   before_create :format_attributes

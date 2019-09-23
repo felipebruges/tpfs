@@ -29,5 +29,12 @@ module Tpfs
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    config.time_zone = 'America/Bogota'
+
+    # Skip HTML wrapper for resource errors
+    config.action_view.field_error_proc = Proc.new { |html_tag, instance|
+      "#{html_tag}".html_safe
+    }
   end
 end

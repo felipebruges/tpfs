@@ -17,6 +17,7 @@
 
 @import "font-awesome-sprockets";
 @import "font-awesome";
+@import "tempusdominus-bootstrap-4";
 @import "bootstrap";
 
 .app-outside {
@@ -46,4 +47,8 @@
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
+}
+
+.text-gray {
+  color: lighten(black, 50%);
 }

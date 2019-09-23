@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2019_09_15_133515) do
+ActiveRecord::Schema.define(version: 2019_09_21_221033) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -28,15 +28,17 @@ ActiveRecord::Schema.define(version: 2019_09_15_133515) do
   end
 
   create_table "clients", force: :cascade do |t|
-    t.string "first_names"
-    t.string "last_names"
-    t.string "document_id"
-    t.string "email"
+    t.string "first_names", null: false
+    t.string "last_names", null: false
+    t.string "email", null: false
+    t.string "document_id", null: false
     t.string "phone"
     t.string "health_provider"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "trainer_id"
+    t.index ["document_id"], name: "index_clients_on_document_id", unique: true
+    t.index ["email"], name: "index_clients_on_email", unique: true
     t.index ["trainer_id"], name: "index_clients_on_trainer_id"
   end
 
@@ -68,6 +70,30 @@ ActiveRecord::Schema.define(version: 2019_09_15_133515) do
     t.index ["reset_password_token"], name: "index_trainers_on_reset_password_token", unique: true
   end
 
+  create_table "training_session_plans", force: :cascade do |t|
+    t.string "reference", null: false
+    t.bigint "client_id"
+    t.bigint "trainer_id"
+    t.date "expires_on", null: false
+    t.boolean "active", default: false
+    t.integer "training_sessions_limit", null: false
+    t.integer "training_sessions_count", default: 0
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["client_id"], name: "index_training_session_plans_on_client_id"
+    t.index ["reference"], name: "index_training_session_plans_on_reference", unique: true
+    t.index ["trainer_id"], name: "index_training_session_plans_on_trainer_id"
+  end
+
+  create_table "training_sessions", force: :cascade do |t|
+    t.bigint "training_session_plan_id"
+    t.datetime "date_and_time", null: false
+    t.boolean "attendance"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["training_session_plan_id"], name: "index_training_sessions_on_training_session_plan_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -82,4 +108,7 @@ ActiveRecord::Schema.define(version: 2019_09_15_133515) do
 
   add_foreign_key "clients", "trainers"
   add_foreign_key "trainer_references", "trainers"
+  add_foreign_key "training_session_plans", "clients"
+  add_foreign_key "training_session_plans", "trainers"
+  add_foreign_key "training_sessions", "training_session_plans"
 end

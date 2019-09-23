@@ -1,0 +1,68 @@
+# == Schema Information
+#
+# Table name: training_session_plans
+#
+#  id                      :bigint           not null, primary key
+#  reference               :string           not null
+#  client_id               :bigint
+#  trainer_id              :bigint
+#  expires_on              :date             not null
+#  active                  :boolean          default(FALSE)
+#  training_sessions_limit :integer          not null
+#  training_sessions_count :integer          default(0)
+#  created_at              :datetime         not null
+#  updated_at              :datetime         not null
+#
+
+class TrainingSessionPlan < ApplicationRecord
+  belongs_to :client
+  belongs_to :trainer
+  has_many :training_sessions, inverse_of: :training_session_plan, dependent: :destroy
+  accepts_nested_attributes_for :training_sessions,
+                                reject_if: :all_blank
+
+  validates_presence_of :reference, :expires_on, :training_sessions_limit
+  validates_uniqueness_of :reference
+  validates :training_sessions_limit, numericality: { greater_than: 0 }
+  validate :training_sessions_over_limit
+
+  before_save :update_active_state_by_number_of_sessions
+
+  def sessions
+    training_sessions
+  end
+
+  def expires_on_with_format
+    plan_date_format(expires_on)
+  end
+
+  def activate!
+    update_column :active, true
+  end
+
+  def deactivate!
+    update_column :active, false
+  end
+
+  def sessions_complete?
+    training_sessions_limit == training_sessions_count
+  end
+
+  private
+
+  def training_sessions_over_limit
+    return unless training_sessions_limit
+    if sessions.size > training_sessions_limit
+      errors.add(:base, 'Número de sesiones sobrepasa el límite')
+    end
+  end
+
+  def update_active_state_by_number_of_sessions
+    self.active = sessions.size == training_sessions_limit ? true : false
+  end
+
+  def plan_date_format(date)
+    return nil unless date
+    date.strftime('%d/%b/%Y')
+  end
+end

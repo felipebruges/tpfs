@@ -1,0 +1,46 @@
+<% session_index = 0 %>
+<% plan.sessions.each_slice(3) do |sessions| %>
+  <div class='row'>
+    <% sessions.each do |session| %>
+
+      <% session_index += 1 %>
+      <% colors_for_card = session.date_and_time.past? ? 'text-gray' : '' %>
+      <% attendance_item = attendance_item_to_show(session.attendance) %>
+
+      <div class='col-md-4 mt-4'>
+        <div class='card <%= colors_for_card %>'>
+          <div class='card-header'>
+
+            <% session_title = "Sesión ##{session_index}" %>
+            <% if session.date_and_time.past? %>
+              <h2><strike><%= session_title %></strike></h2>
+            <% else %>
+              <h2><%= session_title %></h2>
+            <% end %>
+
+          </div>
+          <ul class='list-group list-group-flush'>
+
+            <li class='list-group-item <%= colors_for_card %>'>
+              <strong>Fecha:</strong>
+              <%= session.date %>
+            </li>
+            <li class='list-group-item <%= colors_for_card %>'>
+              <strong>Hora:</strong>
+              <%= session.time %>
+            </li>
+            <li class='list-group-item <%= colors_for_card %>'>
+              <strong>Asistencia:</strong>&nbsp;
+              <span class='<%= attendance_item.text_color_class %>'>
+                <small><strong><%= attendance_item.text %></strong></small>&nbsp;
+                <%= icon(attendance_item.icon_type, attendance_item.icon_name) %>
+              </span>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+
+    <% end %>
+  </div>
+<% end %>

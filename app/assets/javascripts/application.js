@@ -20,8 +20,11 @@
 //= require activestorage
 //= require_tree .
 
-// load date(time) pickers
+// load tooltips & date(time) pickers
 $(function() {
+  // tooltips
+  // $('[data-toggle=tooltip]').tooltip();
+
   // load training_session_plan.expires_on date picker
   $('#datetimepicker_expires_on').datetimepicker({
     format: 'DD/MMM/YYYY',
@@ -34,7 +37,7 @@ $(function() {
 // load training_sessions.date_and_time datetime pickers
 function load_session_datetime_pickers() {
   var disabled_picker_options = {
-    format: 'DD/MMM/YYYY hh:mm A',
+    format: 'dddd DD/MMM/YYYY hh:mm A',
     icons: {
       time: 'fas fa-clock',
       date: 'fas fa-calendar-alt'

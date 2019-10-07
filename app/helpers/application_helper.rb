@@ -20,23 +20,44 @@ module ApplicationHelper
         path: clients_url,
         current_controller: controller.controller_name == 'clients',
         icon: 'user',
-        text: 'Clientes',
-        count: Client.count
+        text: 'Clientes'
       ),
       OpenStruct.new(
         path: trainers_url,
         current_controller: controller.controller_name == 'trainers',
         icon: 'user-ninja',
-        text: 'Entrenadores',
-        count: Trainer.count
+        text: 'Entrenadores'
       ),
       OpenStruct.new(
         path: training_session_plans_url,
         current_controller: controller.controller_name == 'training_session_plans',
         icon: 'calendar-alt',
-        text: 'Planes',
-        count: TrainingSessionPlan.count
+        text: 'Planes'
       ),
     ]
+  end
+
+  def attendance_item_to_show(attendance)
+    positive_attendance = OpenStruct.new(
+      icon_type: 'fas',
+      icon_name: 'calendar-check',
+      text: 'SÍ ASISTIÓ',
+      text_color_class: 'text-success'
+    )
+    negative_attendance = OpenStruct.new(
+      icon_type: 'fas',
+      icon_name: 'calendar-times',
+      text: 'NO ASISTIÓ',
+      text_color_class: 'text-danger'
+    )
+    unknown_attendance = OpenStruct.new(
+      icon_type: 'fas',
+      icon_name: 'calendar',
+      text: 'POR DEFINIR',
+      text_color_class: 'text-secondary'
+    )
+    item = attendance ? positive_attendance : negative_attendance
+    item = unknown_attendance if attendance.nil?
+    item
   end
 end

@@ -30,10 +30,20 @@ class TrainingSession < ApplicationRecord
     end
   end
 
+  def date
+    date_format = '%B %e (%A)'
+    date_format += ' %Y' unless date_and_time.year == Time.current.year
+    date_and_time.strftime(date_format)
+  end
+
+  def time
+    date_and_time.strftime('%I:%M %p')
+  end
+
   private
 
   def session_datetime_format(datetime)
     return nil unless datetime
-    datetime.strftime('%d/%b/%Y %I:%M %p')
+    datetime.strftime('%A %d/%b/%Y %I:%M %p')
   end
 end

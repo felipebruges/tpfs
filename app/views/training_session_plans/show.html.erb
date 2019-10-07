@@ -37,48 +37,4 @@
   </ul>
 </div>
 
-<% session_index = 0 %>
-<% @plan.sessions.each_slice(3) do |sessions| %>
-  <div class='row'>
-    <% sessions.each do |session| %>
-      <% session_index += 1 %>
-      <% colors_for_card = session.date_and_time.past? ? 'text-gray' : '' %>
-      <%  %>
-      <div class='col-md-4 mt-4'>
-        <div class='card <%= colors_for_card %>'>
-          <div class='card-header'>
-            <% session_title = "Sesión ##{session_index}" %>
-            <h2><%= session_title %></h2>
-          </div>
-          <ul class='list-group list-group-flush'>
-            <li class='list-group-item <%= colors_for_card %>'>
-
-              <% if session.date_and_time.past? %>
-                <strike>
-                  <strong>Fecha y hora:</strong>
-                  <%= session.date_and_time_with_format %>
-                </strike>
-              <% else %>
-                <strong>Fecha y hora:</strong>
-                <%= session.date_and_time_with_format %>
-              <% end %>
-            </li>
-            <li class='list-group-item <%= colors_for_card %>'>
-              <strong>Asistencia:</strong>&nbsp;
-              <span class='text-primary'>
-                <% positive_attendance = icon('fas', 'calendar-check', title: 'Sí asistió') %>
-                <% negative_attendance = icon('fas', 'calendar-times', title: 'No asistió') %>
-                <% unknown_attendance = icon('fas', 'calendar', title: 'Por definir') %>
-
-                <% icon_to_show = session.attendance ? positive_attendance : negative_attendance %>
-                <% icon_to_show = unknown_attendance if session.attendance.nil? %>
-
-                <%= icon_to_show %>
-              </span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    <% end %>
-  </div>
-<% end %>
+<%= render 'sessions', plan: @plan %>

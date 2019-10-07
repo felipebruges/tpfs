@@ -37,11 +37,6 @@
               class: "dropdown-item #{'active' if menu_item.current_controller}"
             ) do %>
               <%= icon('fas fa-sm', menu_item.icon) %>&nbsp; <%= menu_item.text %>&nbsp;
-              <% if menu_item.count > 0 %>
-                <span class="badge badge-primary <%= 'badge-light' if menu_item.current_controller %>">
-                  <%= Client.count %>
-                </span>
-              <% end %>
             <% end %>
           <% end %>
 

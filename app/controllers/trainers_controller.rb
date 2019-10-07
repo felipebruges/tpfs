@@ -30,7 +30,7 @@ class TrainersController < ApplicationController
   end
 
   def update
-    add_breadcrumb @client.full_name
+    add_breadcrumb @trainer.full_name
     if @trainer.update_attributes(trainer_params)
       redirect_to @trainer, notice: 'Entrenador actualizado exitósamente.'
     else

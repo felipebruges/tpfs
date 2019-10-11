@@ -31,7 +31,7 @@
           <%= icon('fas fa-sm', 'user-circle') %>&nbsp; <%= current_user.email %>
         </a>
         <div class='dropdown-menu' aria-labelledby='navbarDropdownMenuLink'>
-          <% app_header_items.each do |menu_item| %>
+          <% header_items.each do |menu_item| %>
             <%= link_to(
               menu_item.path,
               class: "dropdown-item #{'active' if menu_item.current_controller}"
@@ -40,7 +40,7 @@
             <% end %>
           <% end %>
 
-          <div class="dropdown-divider"></div>
+          <div class='dropdown-divider'></div>
 
           <%= link_to(
             destroy_user_session_path,

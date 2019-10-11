@@ -10,4 +10,6 @@ Rails.application.routes.draw do
 
   resources :trainers
   resources :training_session_plans
+  resources :training_sessions, only: :update
+  resources :assessments
 end

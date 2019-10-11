@@ -1,8 +1,7 @@
-<%# if new record, index_id is replaced with a random unique id (cocoon's) with javascript %>
+<%# if new record, index_id is replaced with a random unique ID (cocoon's) with javascript %>
 <% index_id = f.object.new_record? ? 'index_id' : f.object.id %>
-<% bg_for_card = f.object.date_and_time&.past? ? 'text-gray' : '' %>
 
-<div class='card nested-fields m-4 <%= bg_for_card %>'>
+<div class='card nested-fields m-4'>
   <div class='card-header text-right p-2'>
     <% if f.object.new_record? %>
       <%= link_to_remove_association f, class: 'btn btn-light btn-sm mr-3' do %>
@@ -29,7 +28,9 @@
   </div>
   <% if f.object&.date_and_time&.past? %>
     <div class='form-group p-4 m-0'>
-      <strong><%= f.label :attendance, 'Asistencia:' %></strong>
+      <% label_color = f.object.attendance ? 'text-success' : 'text-danger' %>
+      <% label_color = '' if f.object.attendance.nil? %>
+      <strong class='<%= label_color %>'><%= f.label :attendance, 'Asistencia:' %></strong>
       <%= f.select(
         :attendance,
         options_for_select(

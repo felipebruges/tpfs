@@ -36,6 +36,14 @@ class TrainingSessionPlan < ApplicationRecord
     plan_date_format(expires_on)
   end
 
+  def expires_on_short_format
+    I18n.localize(expires_on, format: '%d/%^b/%Y')
+  end
+
+  def expires_on_long_format
+    I18n.localize(expires_on, format: '%d / %^B / %Y')
+  end
+
   def activate!
     update_column :active, true
   end
@@ -63,6 +71,6 @@ class TrainingSessionPlan < ApplicationRecord
 
   def plan_date_format(date)
     return nil unless date
-    date.strftime('%d/%b/%Y')
+    date.strftime('%d / %B / %Y')
   end
 end

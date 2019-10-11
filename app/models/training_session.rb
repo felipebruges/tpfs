@@ -12,7 +12,10 @@
 
 class TrainingSession < ApplicationRecord
   belongs_to :training_session_plan, counter_cache: true
+  has_many :assessments
+
   validates_presence_of :date_and_time
+  # validate date_and_time < plan.expires_on
 
   def plan
     training_session_plan
@@ -31,9 +34,9 @@ class TrainingSession < ApplicationRecord
   end
 
   def date
-    date_format = '%B %e (%A)'
+    date_format = '%d %B (%A)'
     date_format += ' %Y' unless date_and_time.year == Time.current.year
-    date_and_time.strftime(date_format)
+    I18n.localize(date_and_time, format: date_format).titleize
   end
 
   def time
@@ -44,6 +47,6 @@ class TrainingSession < ApplicationRecord
 
   def session_datetime_format(datetime)
     return nil unless datetime
-    datetime.strftime('%A %d/%b/%Y %I:%M %p')
+    datetime.strftime('%A %d / %B / %Y %I:%M %p')
   end
 end

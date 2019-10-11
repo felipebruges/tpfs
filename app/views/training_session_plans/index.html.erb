@@ -20,11 +20,15 @@
           <td><%= link_to plan.reference, training_session_plan_path(plan) %></td>
           <td><%= link_to plan.client.full_name, client_path(plan.client) %></td>
           <td><%= link_to plan.trainer.full_name, trainer_path(plan.trainer) %></td>
-          <td><%= plan.expires_on_with_format %></td>
+          <td>
+            <% if plan.expires_on.past? %>
+              <strike class='text-secondary'><%= plan.expires_on_short_format %></strike>
+            <% else %>
+              <%= plan.expires_on_short_format %>
+            <% end %>
+          </td>
           <td class='text-center'>
-            <span
-              class='badge badge-primary'
-            >
+            <span class='badge badge-primary'>
               <%= plan.training_sessions_count %>/<%= plan.training_sessions_limit %>
             </span>
           </td>
@@ -32,7 +36,7 @@
             <%= plan.active ? icon('far', 'check-circle') : icon('far', 'times-circle') %>
           </td>
           <td class='text-center'>
-            <%= link_to icon('fas', 'edit'), edit_training_session_plan_path(plan), title: 'Editar' %>
+            <%= edit_resource_link('far', 'calendar-alt', edit_training_session_plan_path(plan)) %>
           </td>
         </tr>
       <% end %>

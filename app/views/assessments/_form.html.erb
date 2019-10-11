@@ -1,0 +1,24 @@
+<div id='jstabs'>
+  <div id='tab_client'>
+    <%= form_with model: assessment, local: true do |f| %>
+      <%= render 'layouts/errors', errors: assessment.errors if assessment.errors.any? %>
+      <%= render 'form_title_and_description', f: f %>
+      <div class='card-footer'>
+        <%= render 'layouts/resource_submit_actions', resource: assessment %>
+      </div>
+    <% end %>
+  </div>
+  <div id='tab_session'>
+    <%= form_with model: assessment, local: true do |f| %>
+      <%= render 'layouts/errors', errors: assessment.errors if assessment.errors.any? %>
+      <%= render 'form_title_and_description', f: f %>
+      <br>
+      <div class='card-footer'>
+        <%= render 'layouts/resource_submit_actions', resource: assessment %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+
+

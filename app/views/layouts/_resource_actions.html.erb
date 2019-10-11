@@ -1,0 +1,7 @@
+<% if %(index show).include?(params[:action]) %>
+  <% resource_action = build_resource_action %>
+  <%= link_to resource_action.path, class: resource_action.button_class do %>
+    <%= icon resource_action.icon_type, resource_action.icon_name %>&nbsp;
+    <small><strong><%= resource_action.text %></strong></small>
+  <% end %>
+<% end %>

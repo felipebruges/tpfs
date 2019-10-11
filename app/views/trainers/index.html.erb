@@ -9,6 +9,7 @@
         <th scope='col'>Email</th>
         <th scope='col'>Documento</th>
         <th scope='col'>Teléfono</th>
+        <th scope='col'>Referencias</th>
         <th scope='col'></th>
       </tr>
     </thead>
@@ -19,8 +20,9 @@
           <td><%= mail_to trainer.email %></td>
           <td><%= trainer.document_id %></td>
           <td><%= trainer.phone %></td>
+          <td><span class='badge badge-secondary'><%= trainer.references.size %></span></td>
           <td class='text-center'>
-            <%= link_to icon('fas', 'user-edit'), edit_trainer_path(trainer), title: 'Editar' %>
+            <%= edit_resource_link('user-edit', edit_trainer_path(trainer)) %>
           </td>
         </tr>
       <% end %>

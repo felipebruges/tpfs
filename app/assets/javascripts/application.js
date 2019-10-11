@@ -23,32 +23,32 @@
 // load tooltips & date(time) pickers
 $(function() {
   // tooltips
-  // $('[data-toggle=tooltip]').tooltip();
+  $('[data-toggle=tooltip]').tooltip();
 
   // load training_session_plan.expires_on date picker
-  $('#datetimepicker_expires_on').datetimepicker({
-    format: 'DD/MMM/YYYY',
-    minDate: Date(),
-    // firstDayOfWeek: 'monday'
-  });
+  var disabled_options = { format: 'DD / MMMM / YYYY' };
+  var default_options = {...disabled_options, minDate: Date()};
+  $('#datetimepicker_expires_on').find('input').prop('disabled') ?
+    $('#datetimepicker_expires_on').datetimepicker(disabled_options) :
+    $('#datetimepicker_expires_on').datetimepicker(default_options)
   load_session_datetime_pickers();
 });
 
 // load training_sessions.date_and_time datetime pickers
 function load_session_datetime_pickers() {
-  var disabled_picker_options = {
-    format: 'dddd DD/MMM/YYYY hh:mm A',
+  var disabled_options = {
+    format: 'dddd DD / MMMM / YYYY hh:mm A',
     icons: {
       time: 'fas fa-clock',
       date: 'fas fa-calendar-alt'
     }
   };
-  var default_picker_options = {...disabled_picker_options, minDate: Date()};
+  var default_options = {...disabled_options, minDate: Date()};
   $('[id^=datetimepicker_date_and_time_]').each(function(index, element) {
     if ($(element).find('input').prop('disabled')) {
-      $(element).datetimepicker(disabled_picker_options)
+      $(element).datetimepicker(disabled_options)
     } else {
-      $(element).datetimepicker(default_picker_options)
+      $(element).datetimepicker(default_options)
     }
   });
 }

@@ -18,5 +18,6 @@ class Client < ApplicationRecord
   include AppUser
 
   belongs_to :trainer, optional: true
+  has_many :assessments, as: :author
   has_many :training_session_plans
 end

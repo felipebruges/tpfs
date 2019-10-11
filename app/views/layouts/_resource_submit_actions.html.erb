@@ -1,0 +1,32 @@
+<% resource_submit = build_resource_submit(resource) %>
+
+<div class='row'>
+  <% column_offset = @edit_action ? 'offset-md-2' : 'offset-md-4' %>
+  <div class='form-group mb-0 py-3 col-md-4 <%= column_offset %>'>
+    <%= button_tag type: :submit, class: 'btn btn-primary btn-block' do %>
+      <% if @edit_action %>
+        <%= icon 'fas', resource_submit.save_icon %>&nbsp;
+        <strong>GUARDAR</strong>
+      <% else %>
+        <%= icon 'fas', resource_submit.create_icon %>&nbsp;
+        <strong>CREAR</strong>
+      <% end %>
+    <% end %>
+  </div>
+  <% if @edit_action %>
+    <div class='form-group mb-0 py-3 col-md-4'>
+      <% confirm_prompt =
+        "Confirmar eliminar #{localized_resource_name} #{resource_submit.resource_handle}?"
+      %>
+      <%= link_to(
+        resource_submit.path,
+        method: :delete,
+        data: { confirm: confirm_prompt },
+        class: 'btn btn-secondary btn-block'
+      ) do %>
+        <%= icon 'fas', resource_submit.delete_icon %>&nbsp;
+        <strong>ELIMINAR</strong>
+      <% end %>
+    </div>
+  <% end %>
+</div>

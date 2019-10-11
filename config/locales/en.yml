@@ -46,20 +46,24 @@ en:
           has_many: No se puede eliminar el registro porque existen %{record} dependientes
     attributes:
       client:
+        resource: Cliente
         first_names: Nombres
         last_names: Apellidos
         document_id: Documento
       trainer:
+        resource: Entrenador
         first_names: Nombres
         last_names: Apellidos
         document_id: Documento
         password: Contraseña
         password_confirmation: Confirmar contraseña
       trainer_references:
+        resource: Referencia
         first_names: Nombres de referencia
         last_names: Apellidos de referencia
         phone: Teléfono de referencia
       training_session_plan:
+        resource: Plan
         reference: Referencia
         client: Cliente
         trainer: Entrenador
@@ -67,8 +71,13 @@ en:
         training_sessions_limit: Número de sesiones
         training_sessions_date_and_time: Fecha y hora
       training_session:
+        resource: Sesión
         training_session_plan: Plan
         date_and_time: Fecha y hora
+      assessment:
+        resource: Valoración
+        title: Título
+        description: Descripción
 
   date:
     abbr_day_names:

@@ -1,3 +1,10 @@
+<% @plan.sessions.each_with_index do |session, session_index| %>
+  <% if session.date_and_time.past? && session.attendance.nil? %>
+    <%= render 'attendance_modal', session: session, session_index: session_index + 1 %>
+    <%#= render 'assessment_modal', session: session, session_index: session_index + 1 %>
+  <% end %>
+<% end %>
+
 <div class='card'>
   <div class='card-header'>
     <h2><%= @plan.reference %></h2>
@@ -16,14 +23,12 @@
       <%= link_to @plan.trainer.full_name, trainer_path(@plan.trainer) %>
     </li>
     <li class='list-group-item'>
-      <strong>Expira en:</strong>
-      <%= I18n.localize(@plan.expires_on, format: '%d / %^B / %Y') %>
+      <strong><%= @plan.expires_on.past? ? 'Expiró en:' : 'Expira en:' %></strong>
+      <%= @plan.expires_on_long_format %>
     </li>
     <li class='list-group-item'>
       <strong>Sesiones:</strong>
-      <span
-        class='badge badge-primary'
-      >
+      <span class='badge badge-primary'>
         <%= @plan.training_sessions_count %>/<%= @plan.training_sessions_limit %>
       </span>
     </li>
@@ -37,4 +42,12 @@
   </ul>
 </div>
 
-<%= render 'sessions', plan: @plan %>
+<% session_index = 0 %>
+<% @plan.sessions.each_slice(3) do |sessions| %>
+  <div class='row'>
+    <% sessions.each do |session| %>
+      <% session_index += 1 %>
+      <%= render 'session', session: session, session_index: session_index %>
+    <% end %>
+  </div>
+<% end %>

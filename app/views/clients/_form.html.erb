@@ -33,29 +33,6 @@
   <br>
 
   <div class='card-footer'>
-    <div class='row'>
-      <% column_offset = @edit_action ? 'offset-md-2' : 'offset-md-4' %>
-      <div class="form-group mb-0 py-3 col-md-4 <%= column_offset %>">
-        <%= button_tag type: :submit, class: 'btn btn-primary btn-block' do %>
-          <% if @edit_action %>
-            <%= icon 'fas', 'user-check' %>&nbsp; Guardar
-          <% else %>
-            <%= icon 'fas', 'user-plus' %>&nbsp; Crear
-          <% end %>
-        <% end %>
-      </div>
-      <% if @edit_action %>
-        <div class='form-group mb-0 py-3 col-md-4'>
-          <%= link_to(
-            client_path(client),
-            method: :delete,
-            data: { confirm: "Confirmar eliminar Cliente #{client.full_name}?" },
-            class: 'btn btn-secondary btn-block'
-          ) do %>
-            <%= icon 'fas', 'user-slash' %>&nbsp; Eliminar
-          <% end %>
-        </div>
-      <% end %>
-    </div>
+    <%= render 'layouts/resource_submit_actions', resource: client %>
   </div>
 <% end %>

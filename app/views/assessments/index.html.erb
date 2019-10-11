@@ -1,0 +1,34 @@
+<div class='table-responsive'>
+  <table class='table table-striped table-bordered table-hover table-items'>
+    <caption class='text-center'>
+      <small><%= page_entries_info(@assessments) %></small>
+    </caption>
+    <thead>
+      <tr>
+        <th scope='col'>Cliente</th>
+        <th scope='col'>Entrenador</th>
+        <th scope='col'>Sesión</th>
+        <th scope='col'>Título</th>
+        <th scope='col'>Descripción</th>
+        <th scope='col'></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @assessments.each do |assessment|%>
+        <tr>
+          <td><%= link_to assessment.client.full_name, client_path(assessment.client) %></td>
+          <td><%= link_to assessment.trainer.full_name, trainer_path(assessment.trainer) %></td>
+          <td><%= assessment.session %></td>
+          <td><%= assessment.title %></td>
+          <td><%= assessment.description %></td>
+          <!-- <td><%#= assessment.description.truncate %></td> -->
+          <td class='text-center'>
+            <%= edit_resource_link('file-edit', edit_client_path(client)) %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<%= paginate @assessments %>

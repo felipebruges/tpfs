@@ -28,6 +28,8 @@ class TrainingSessionPlan < ApplicationRecord
 
   before_save :update_active_state_by_number_of_sessions
 
+  scope :active, -> { where(active: true) }
+
   def sessions
     training_sessions
   end
@@ -71,6 +73,6 @@ class TrainingSessionPlan < ApplicationRecord
 
   def plan_date_format(date)
     return nil unless date
-    date.strftime('%d / %B / %Y')
+    date.strftime('%d/%B/%Y')
   end
 end

@@ -17,7 +17,7 @@
 #
 
 class Trainer < ApplicationRecord
-  include AppUser
+  include AppPerson
   devise :database_authenticatable, :recoverable, :rememberable, :validatable
 
   has_many :clients
@@ -28,13 +28,22 @@ class Trainer < ApplicationRecord
                                 reject_if: :all_blank,
                                 allow_destroy: true
 
+  validates_presence_of :document_id
+  validates_uniqueness_of :document_id
   validate :family_and_personal_references
+
+  before_create :format_document_id
 
   def references
     trainer_references
   end
 
   private
+
+  def format_document_id
+    return if document_id.blank?
+    self.document_id = document_id.squish
+  end
 
   def family_and_personal_references
     if references.select{ |ref| ref.family? }.size == 0 ||

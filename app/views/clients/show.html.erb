@@ -1,6 +1,39 @@
+<%= render 'new_assessment_modal', client: @client %>
+<% @client_sessions.each do |session| %>
+  <% if session.date_and_time.past? %>
+    <% if session.attendance.nil? %>
+      <%= render(
+        'training_session_plans/attendance_modal',
+        session: session,
+        session_index: session.build_index
+      ) %>
+    <% end %>
+    <%= render(
+      'training_session_plans/new_assessment_modal',
+      session: session,
+      session_index: session.build_index
+    ) %>
+    <%= render(
+      'training_session_plans/assessment_modal',
+      session: session,
+      session_index: session.build_index)
+    %>
+  <% end %>
+<% end %>
+
 <div class='card'>
   <div class='card-header'>
-    <h2><%= @client.full_name %></h2>
+    <h2>
+      <%= @client.full_name %>&nbsp;&nbsp;
+      <span data-toggle='modal' data-target='#client_new_assessment_<%= session.id %>'>
+        <%= button_tag(
+          icon('far', 'file'),
+          class: 'btn btn-sm btn-outline-primary',
+          title: 'Nueva Valoración',
+          data: { toggle: 'tooltip', placement: 'top' }
+        ) %>
+      </span>
+    </h2>
   </div>
   <ul class='list-group list-group-flush'>
     <li class='list-group-item'>
@@ -29,3 +62,15 @@
     </li>
   </ul>
 </div>
+
+<% if @client.assessments.size > 0 %>
+  <h3 class='mb-0 mt-5'>Valoraciones</h3>
+  <hr class='mt-2'>
+  <%= render 'assessments' %>
+<% end %>
+
+<% if @client_plans.size > 0 %>
+  <h3 class='mb-0 mt-5'>Planes</h3>
+  <hr class='mt-2'>
+  <%= render 'plans_and_sessions' %>
+<% end %>

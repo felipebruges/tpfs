@@ -1,0 +1,72 @@
+<div
+  class='modal fade'
+  id='show_<%= assessment.id %>'
+  tabindex='-1'
+  role='dialog'
+  aria-labelledby='show_<%= assessment.id %>_label'
+  aria-hidden='true'
+>
+  <div class='modal-dialog modal-dialog-centered' role='document'>
+    <div class='modal-content'>
+      <div class='modal-header'>
+        <h5 class='modal-title' id='show_<%= assessment.id %>_label'>
+          <strong>Para:</strong>
+          <% if assessment.assessed.class.to_s == 'TrainingSession' %>
+            <small><strong>
+              <%= I18n.t("activerecord.attributes.training_session.resource").upcase %>
+              #<%= assessment.assessed.build_index %>
+            </strong></small>
+            (<%= link_to assessment.assessed.plan.reference, training_session_plan_path(assessment.assessed.plan) %>)
+          <% elsif assessment.assessed.class.to_s == 'Client' %>
+            <small><strong>
+              <%= I18n.t("activerecord.attributes.client.resource").upcase %>
+            </strong></small>
+            (<%= link_to assessment.assessed.full_name, client_path(assessment.assessed) %>)
+          <% end %>
+        </h5>
+        <button type='button' class='close' data-dismiss='modal' aria-label='Close'>
+          <span aria-hidden='true'>&times;</span>
+        </button>
+      </div>
+      <div class='modal-body'>
+        <ul class='list-group'>
+          <li class='list-group-item'>
+            <strong>Por:</strong>
+            <small><strong>
+              <%= I18n.t(
+                "activerecord.attributes.#{assessment.author_type.downcase}.resource"
+              ).upcase %>
+            </strong></small>
+            <% if assessment.author_type == 'User' %>
+              <span data-toggle='tooltip' data-placement='top' title='<%= assessment.author.email %>'>
+                (<%= assessment.author.full_name %>)
+              </span>
+            <% elsif assessment.author_type == 'Trainer' %>
+              (<%= link_to assessment.author.full_name, trainer_path(assessment.author) %>)
+            <% end %>
+          </li>
+          <li class='list-group-item'>
+            <strong>Fecha:</strong>
+            <%= assessment.created_at_with_format %>&nbsp;
+            <small class='text-muted'>
+              (EDITADO: <%= assessment.updated_at_with_format %>)
+            </small>
+          </li>
+          <li class='list-group-item'>
+            <strong>Título:</strong>
+            <%= assessment.title %>
+          </li>
+          <li class='list-group-item'>
+            <div class='mb-1'><strong>Descripción:</strong></div>
+            <%= assessment.description %>
+          </li>
+        </ul>
+      </div>
+      <div class='modal-footer'>
+        <button type='button' class='btn btn-outline-secondary' data-dismiss='modal'>
+          <small><strong>CERRAR</strong></small>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -34,12 +34,12 @@ module ApplicationHelper
         icon: 'calendar-alt',
         text: 'Planes'
       ),
-      # OpenStruct.new(
-      #   path: assessments_url,
-      #   current_controller: controller.controller_name == 'assessments',
-      #   icon: 'file-alt',
-      #   text: 'Valoraciones'
-      # )
+      OpenStruct.new(
+        path: assessments_url,
+        current_controller: controller.controller_name == 'assessments',
+        icon: 'file-alt',
+        text: 'Valoraciones'
+      )
     ]
   end
 
@@ -81,7 +81,7 @@ module ApplicationHelper
       icon(icon_type, icon_name),
       edit_url,
       title: 'Editar',
-      data: {'toggle': 'tooltip', 'placement': 'top'}
+      data: { toggle: 'tooltip', placement: 'top' }
     )
   end
 

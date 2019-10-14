@@ -15,9 +15,29 @@
 #
 
 class Client < ApplicationRecord
-  include AppUser
+  include AppPerson
 
   belongs_to :trainer, optional: true
-  has_many :assessments, as: :author
+  has_many :assessments, dependent: :destroy
   has_many :training_session_plans
+
+  validates_presence_of :document_id
+  validates_uniqueness_of :document_id
+
+  before_create :format_document_id
+
+  def plans
+    training_session_plans
+  end
+
+  def active_plans
+    plans.active
+  end
+
+  private
+
+  def format_document_id
+    return if document_id.blank?
+    self.document_id = document_id.squish
+  end
 end

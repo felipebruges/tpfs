@@ -1,7 +1,11 @@
 <% @plan.sessions.each_with_index do |session, session_index| %>
-  <% if session.date_and_time.past? && session.attendance.nil? %>
-    <%= render 'attendance_modal', session: session, session_index: session_index + 1 %>
-    <%#= render 'assessment_modal', session: session, session_index: session_index + 1 %>
+  <% if session.date_and_time.past? %>
+    <% session_index += 1 %>
+    <% if session.attendance.nil? %>
+      <%= render 'attendance_modal', session: session, session_index: session_index %>
+    <% end %>
+    <%= render 'new_assessment_modal', session: session, session_index: session_index %>
+    <%= render 'assessment_modal', session: session, session_index: session_index %>
   <% end %>
 <% end %>
 

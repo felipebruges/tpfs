@@ -1,0 +1,65 @@
+<div
+  class='modal fade'
+  id='edit_<%= assessment.id %>'
+  tabindex='-1'
+  role='dialog'
+  aria-labelledby='edit_<%= assessment.id %>_label'
+  aria-hidden='true'
+>
+  <div class='modal-dialog modal-dialog-centered' role='document'>
+    <div class='modal-content'>
+      <div class='modal-header'>
+        <h5 class='modal-title' id='edit_<%= assessment.id %>_label'>
+          <strong>Para:</strong>
+          <% if assessment.assessed.class.to_s == 'TrainingSession' %>
+            <small><strong>
+              <%= I18n.t("activerecord.attributes.training_session.resource").upcase %>
+              #<%= assessment.assessed.build_index %>
+            </strong></small>
+            (<%= assessment.assessed.plan.reference %>)
+          <% elsif assessment.assessed.class.to_s == 'Client' %>
+            <small><strong>
+              <%= I18n.t("activerecord.attributes.client.resource").upcase %>
+            </strong></small>
+            (<%= assessment.assessed.full_name %>)
+          <% end %>
+        </h5>
+        <button type='button' class='close' data-dismiss='modal' aria-label='Close'>
+          <span aria-hidden='true'>&times;</span>
+        </button>
+      </div>
+      <%= form_with model: assessment, local: true do |f| %>
+        <div class='modal-body'>
+          <div class='form-group p-3'>
+            <strong><%= f.label :title, '* Título' %></strong>
+            <%= f.text_field :title, class: 'form-control' %>
+          </div>
+          <div class='form-group p-3'>
+            <strong><%= f.label :description, '* Descripción' %></strong>
+            <%= f.text_area :description, class: 'form-control', rows: 6 %>
+          </div>
+        </div>
+        <div class='modal-footer'>
+          <button type='button' class='btn btn-outline-secondary' data-dismiss='modal'>
+            <small><strong>CANCELAR</strong></small>
+          </button>
+
+          <%= link_to(
+            assessment_path(assessment),
+            method: :delete,
+            data: { confirm: "Confirmar eliminar Valoración?" },
+            class: 'btn btn-secondary'
+          ) do %>
+            <%= icon 'fas', 'trash-alt' %>&nbsp;
+            <small><strong>ELIMINAR</strong></small>
+          <% end %>
+
+          <%= button_tag type: :submit, class: 'btn btn-primary assessment-submit' do %>
+            <%= icon 'fas', 'file-signature' %>&nbsp;
+            <small><strong>GUARDAR</strong></small>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

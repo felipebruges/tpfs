@@ -10,33 +10,59 @@
     <div class='modal-content'>
       <div class='modal-header'>
         <h5 class='modal-title' id='session_assessment_<%= session.id %>_label'>
-          Nueva Valoración (Sesión #<%= session_index %>)
+          Valoraciones (Sesión #<%= session_index %>)
         </h5>
         <button type='button' class='close' data-dismiss='modal' aria-label='Close'>
           <span aria-hidden='true'>&times;</span>
         </button>
       </div>
-      <%= form_with model: session.assessments.build(author: current_user), local: true do |f| %>
-        <div class='modal-body'>
-          <div class='form-group p-4 m-0'>
-            <strong><%= f.label :title, '* Título' %></strong>
-            <%= f.text_field :title, class: 'form-control' %>
+      <% sessions_to_show = 3 %>
+      <% assessments_count = session.assessments.size %>
+      <div class='modal-body'>
+        <% session.assessments.first(sessions_to_show).each_with_index do |assessment, index| %>
+          <%= render(
+            'training_session_plans/assessment',
+            assessment: assessment,
+            size: assessments_count,
+            index: index
+          ) %>
+        <% end %>
+        <% if assessments_count > sessions_to_show %>
+          <div class='text-center'><small><strong>
+            <%= link_to(
+              'VER TODAS',
+              '#all-session-assessments',
+              data: { toggle: 'collapse' },
+              'aria-expanded': false,
+              'aria-controls': 'all-session-assessments',
+              role: 'button',
+              onclick: "this.style.visibility= 'hidden';"
+            ) %>
+          </strong></small>
           </div>
-          <div class='form-group p-4 m-0'>
-            <strong><%= f.label :description, '* Descripción' %></strong>
-            <%= f.text_area :description, class: 'form-control' %>
+          <div id='all-session-assessments' class='collapse'>
+            <% remaining = assessments_count - sessions_to_show %>
+            <% session.assessments.last(remaining).each_with_index do |assessment, index| %>
+              <%= render(
+                'training_session_plans/assessment',
+                assessment: assessment,
+                size: assessments_count,
+                index: index
+              ) %>
+            <% end %>
           </div>
-        </div>
-        <div class='modal-footer'>
-          <button type='button' class='btn btn-outline-secondary' data-dismiss='modal'>
-            <small><strong>CANCELAR</strong></small>
+        <% end %>
+      </div>
+      <div class='modal-footer'>
+        <% if assessments_count > sessions_to_show %>
+          <button type='button' class='btn' disabled>
+            <small><strong>Total: <%= assessments_count %></strong></small>
           </button>
-          <%= button_tag type: :submit, class: 'btn btn-primary' do %>
-            <%= icon 'fas', 'file-medical' %>&nbsp;
-            <small><strong>GUARDAR</strong></small>
-          <% end %>
-        </div>
-      <% end %>
+        <% end %>
+        <button type='button' class='btn btn-outline-secondary' data-dismiss='modal'>
+          <small><strong>CERRAR</strong></small>
+        </button>
+      </div>
     </div>
   </div>
 </div>

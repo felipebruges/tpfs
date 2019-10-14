@@ -1,8 +1,8 @@
-module AppUser
+module AppPerson
   extend ActiveSupport::Concern
   included do
-    validates_presence_of :first_names, :last_names, :email, :document_id
-    validates_uniqueness_of :email, :document_id
+    validates_presence_of :first_names, :last_names, :email
+    validates_uniqueness_of :email
     validates_format_of :email, with: Devise.email_regexp
 
     before_create :format_attributes
@@ -14,10 +14,9 @@ module AppUser
     private
 
     def format_attributes
-      return if first_names.blank? || last_names.blank? || document_id.blank?
+      return if first_names.blank? || last_names.blank?
       self.first_names = first_names.squish.downcase.titleize
       self.last_names = last_names.squish.downcase.titleize
-      self.document_id = document_id.squish
     end
   end
 end

@@ -30,21 +30,20 @@ ActiveAdmin.register AdminUser do
   end
 
   form do |f|
-    f.inputs 'Attributes' do
-      f.input :email
-      f.input :password
-      f.input :password_confirmation
-    end
-    f.actions
-  end
-
-  form do |f|
-    f.inputs 'Attributes' do
-      f.input :email
-    end
-    f.inputs 'Change password' do
-      f.input :password
-      f.input :password_confirmation
+    if f.object.new_record?
+      f.inputs 'Attributes' do
+        f.input :email
+        f.input :password
+        f.input :password_confirmation
+      end
+    else
+      f.inputs 'Attributes' do
+        f.input :email
+      end
+      f.inputs 'Change password' do
+        f.input :password
+        f.input :password_confirmation
+      end
     end
     f.actions
   end

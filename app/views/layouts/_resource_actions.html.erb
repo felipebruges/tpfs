@@ -1,4 +1,4 @@
-<% if %(index show).include?(params[:action]) %>
+<% if %(index show).include?(params[:action]) && controller.controller_name != 'assessments' %>
   <% resource_action = build_resource_action %>
   <%= link_to resource_action.path, class: resource_action.button_class do %>
     <%= icon resource_action.icon_type, resource_action.icon_name %>&nbsp;

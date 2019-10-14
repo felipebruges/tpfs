@@ -48,8 +48,9 @@
     </div>
   </div>
   <div class='form-group p-4 m-0'>
+    <% disabled = plan.expires_on? && plan.expires_on.past? %>
     <strong><%= f.label :training_sessions_limit, '* Número de sesiones:' %></strong>
-    <%= f.number_field :training_sessions_limit, min: 1, class: 'form-control', disabled: plan.expires_on.past? %>
+    <%= f.number_field :training_sessions_limit, min: 1, class: 'form-control', disabled: disabled %>
   </div>
 
   <% if @edit_action %>

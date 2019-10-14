@@ -1,49 +1,64 @@
-<% colors_for_card = session.date_and_time.past? ? 'text-gray' : '' %>
 <% attendance_item = attendance_item_to_show(session.attendance) %>
 
 <div class='col-md-4 mt-4'>
-  <div class='card <%= colors_for_card %>'>
+  <div class='card'>
     <div class='card-header'>
       <% session_title = "Sesión ##{session_index}" %>
-      <h2>
+      <h3>
         <% if session.date_and_time.past? %>
           <strike><%= session_title %></strike>
-<!--           <span data-toggle='modal' data-target='#session_assessment_<%= session.id %>'>
-            <%#= button_tag(
+          <span data-toggle='modal' data-target='#session_new_assessment_<%= session.id %>'>
+            <%= button_tag(
               icon('far', 'file'),
               class: 'btn btn-sm btn-outline-primary float-right',
               title: 'Nueva Valoración',
               data: { toggle: 'tooltip', placement: 'top' }
             ) %>
-          </span> -->
+          </span>
         <% else %>
           <%= session_title %>
         <% end %>
-      </h2>
+      </h3>
     </div>
     <ul class='list-group list-group-flush'>
 
-      <li class='list-group-item <%= colors_for_card %>'>
-        <strong>Fecha:</strong>
+      <li class='list-group-item'>
+        <strong>Fecha:</strong>&nbsp;
         <%= session.date %>
       </li>
-      <li class='list-group-item <%= colors_for_card %>'>
-        <strong>Hora:</strong>
+      <li class='list-group-item'>
+        <strong>Hora:</strong>&nbsp;
         <%= session.time %>
       </li>
-      <li class='list-group-item <%= colors_for_card %>'>
+      <li class='list-group-item'>
         <strong>Asistencia:</strong>&nbsp;
         <span class='<%= attendance_item.text_color_class %>'>
           <small><strong><%= attendance_item.text %></strong></small>&nbsp;
           <%= icon(attendance_item.icon_type, attendance_item.icon_name) %>
         </span>
       </li>
-
+      <% if session.assessments.size > 0 %>
+        <li class='list-group-item'>
+          <strong>Valoraciones:</strong>&nbsp;
+          <span class='badge badge-secondary'>
+            <%= session.assessments.size %>
+          </span>
+          &nbsp;
+          <span data-toggle='modal' data-target='#session_assessment_<%= session.id %>'>
+            <%= link_to(
+              icon('fas', 'file-alt'),
+              '#',
+              title: 'Ver Valoraciones',
+              data: { toggle: 'tooltip', placement: 'top' }
+            ) %>
+          </span>
+        </li>
+      <% end %>
     </ul>
     <% if session.date_and_time.past? && session.attendance.nil? %>
       <div class='card-footer text-center'>
         <% data_attributes = { toggle: 'modal', target: "#session_attendance_#{session.id}" } %>
-        <%= button_tag class: 'btn btn-outline-primary mx-auto', 'data': data_attributes do %>
+        <%= button_tag class: 'btn btn-sm btn-outline-primary mx-auto', 'data': data_attributes do %>
           <%= icon 'fas', 'user-clock' %>&nbsp;
           <small><strong>DEFINIR ASISTENCIA</strong></small>
         <% end %>

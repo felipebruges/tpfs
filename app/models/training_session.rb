@@ -12,8 +12,7 @@
 
 class TrainingSession < ApplicationRecord
   belongs_to :training_session_plan, counter_cache: true
-  has_many :assessments
-
+  has_many :assessments, dependent: :destroy
   validates_presence_of :date_and_time
   # validate date_and_time < plan.expires_on
 
@@ -43,10 +42,20 @@ class TrainingSession < ApplicationRecord
     date_and_time.strftime('%I:%M %p')
   end
 
+  # THIS IS DIRTY AND LAZY
+  def build_index
+    index = 0
+    plan.sessions.each do |sess|
+      index += 1
+      break if sess == self
+    end
+    index
+  end
+
   private
 
   def session_datetime_format(datetime)
     return nil unless datetime
-    datetime.strftime('%A %d / %B / %Y %I:%M %p')
+    datetime.strftime('%A %d/%B/%Y %I:%M %p')
   end
 end

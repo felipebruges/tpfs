@@ -1,0 +1,51 @@
+<div class='accordion mt-4 <%= 'border-bottom' if @client.assessments.size == 1 %>' id='accordion-client-assessments'>
+  <% @client.assessments.each_with_index do |assessment, index| %>
+    <div class='card'>
+      <div class='card-header' id='accordion-assessment-<%= assessment.id %>'>
+        <button
+          class='btn btn-light btn-sm mr-3'
+          type='button'
+          data-toggle='collapse'
+          data-target='#collapse-assessment-<%= assessment.id %>'
+          aria-controls='collapse-assessment-<%= assessment.id %>'
+          aria-expanded='false'
+        >
+          <%= icon('fas', 'caret-right fa-fw') %>
+        </button>
+        <span class='h5 align-middle mb-0'>
+          <small><strong>
+            <%= I18n.t(
+              "activerecord.attributes.#{assessment.author_type.downcase}.resource"
+            ).upcase %>:
+          </strong></small>
+          <% if assessment.author_type == 'User' %>
+            <span data-toggle='tooltip' data-placement='top' title='<%= assessment.author.email %>'>
+              <%= assessment.author.full_name %>
+            </span>
+          <% elsif assessment.author_type == 'Trainer' %>
+            <%= link_to assessment.author.full_name, trainer_path(assessment.author) %>
+          <% end %>
+        </span>
+      </div>
+      <div
+        id='collapse-assessment-<%= assessment.id %>'
+        class='collapse'
+        aria-labelledby='accordion-assessment-<%= assessment.id %>'
+        data-parent='#accordion-client-assessments'
+      >
+        <div class='card-body'>
+          <ul class='list-group'>
+            <li class='list-group-item'>
+              <strong>Título:</strong>
+              <%= assessment.title %>
+            </li>
+            <li class='list-group-item'>
+              <div class='mb-1'><strong>Descripción:</strong></div>
+              <%= assessment.description %>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

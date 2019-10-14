@@ -65,7 +65,6 @@ class TrainingSessionPlansController < ApplicationController
       training_sessions_repeat_on: [],
       training_sessions_attributes: [
         :id,
-        :training_session_plan_id,
         :date_and_time,
         :attendance
       ]

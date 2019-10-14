@@ -26,7 +26,7 @@ $(function() {
   $('[data-toggle=tooltip]').tooltip();
 
   // load training_session_plan.expires_on date picker
-  var disabled_options = { format: 'DD / MMMM / YYYY' };
+  var disabled_options = { format: 'DD/MMMM/YYYY' };
   var default_options = {...disabled_options, minDate: Date()};
   $('#datetimepicker_expires_on').find('input').prop('disabled') ?
     $('#datetimepicker_expires_on').datetimepicker(disabled_options) :
@@ -36,21 +36,29 @@ $(function() {
 
 // load training_sessions.date_and_time datetime pickers
 function load_session_datetime_pickers() {
-  var disabled_options = {
-    format: 'dddd DD / MMMM / YYYY hh:mm A',
+  // var disabled_options = {
+  //   format: 'dddd DD/MMMM/YYYY hh:mm A',
+  //   icons: {
+  //     time: 'fas fa-clock',
+  //     date: 'fas fa-calendar-alt'
+  //   }
+  // };
+  // var default_options = {...disabled_options, minDate: Date()};
+  // $('[id^=datetimepicker_date_and_time_]').each(function(index, element) {
+  //   if ($(element).find('input').prop('disabled')) {
+  //     $(element).datetimepicker(disabled_options)
+  //   } else {
+  //     $(element).datetimepicker(default_options)
+  //   }
+  // });
+  var default_options = {
+    format: 'dddd DD/MMMM/YYYY hh:mm A',
     icons: {
       time: 'fas fa-clock',
       date: 'fas fa-calendar-alt'
     }
   };
-  var default_options = {...disabled_options, minDate: Date()};
-  $('[id^=datetimepicker_date_and_time_]').each(function(index, element) {
-    if ($(element).find('input').prop('disabled')) {
-      $(element).datetimepicker(disabled_options)
-    } else {
-      $(element).datetimepicker(default_options)
-    }
-  });
+  $('[id^=datetimepicker_date_and_time_]').datetimepicker(default_options);
 }
 
 // handle nested training sessions when editing plans
@@ -96,4 +104,36 @@ $(function() {
   });
 
   check_to_hide_or_show_add_link();
+});
+
+// validate new/edit modal for Assessments
+$(function() {
+  $('.assessment-submit').click(function() {
+    var form = $(this).parent().parent();
+    form.find('.form-control').removeClass('is-invalid');
+    var assessment_title = form.find('input:text');
+    var assessment_description = form.find('textarea');
+    var assessment_submit_btn = form.find('.btn:submit');
+    if ( $.trim(assessment_title.val()) == '' ) {
+      assessment_title.addClass('is-invalid');
+      assessment_title.focus();
+      return false;
+    }
+    else if ( $.trim(assessment_description.val()) == '' ) {
+      assessment_description.addClass('is-invalid');
+      assessment_description.focus();
+      return false;
+    }
+    else { return true; }
+  });
+});
+
+// flip collapsibles
+$(function() {
+  $('[id^=accordion-].accordion').on('shown.bs.collapse', function() {
+    $(this).find('.show').parent().find('i').addClass('fa-caret-up');
+  })
+  $('[id^=accordion-].accordion').on('hidden.bs.collapse', function() {
+    $(this).find('i').removeClass('fa-caret-up');
+  })
 });

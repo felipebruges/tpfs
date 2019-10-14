@@ -3,50 +3,35 @@ class AssessmentsController < ApplicationController
   before_action :get_assessment, only: %i[show edit update destroy]
 
   def index
-    @assessments = Assessment.order(:created_at).page(params[:page]).per(params[:per])
+    @assessments = Assessment.order('created_at desc')
+    @active = params[:active].present? ? params[:active] : 'index'
+    @assessments = current_user.assessments.order('created_at desc') if @active == 'by_me'
+    @assessments = @assessments.page(params[:page]).per(params[:per])
   end
 
-  # def show
-  #   add_breadcrumb @assessment.full_name
-  # end
-
-  # def new
-  #   @assessment = Assessment.new
-  # end
+  def show
+    add_breadcrumb @assessment.full_name
+  end
 
   def create
     @assessment = Assessment.new(assessment_params)
 
     if @assessment.save
-      redirect_to @assessment, notice: 'Valoración creada exitósamente.'
+      redirect_to from_path, notice: 'Valoración creada exitósamente.'
     else
-      render action: 'new'
+      redirect_to from_path, notice: 'No se pudo crear la Valoración.'
     end
-
-    # if @session.save
-    #   redirect_to(
-    #     training_session_plan_path(assessment.session.plan),
-    #     notice: 'Valoración creada exitósamente.'
-    #   )
-    # else
-    #   redirect_to(
-    #     training_session_plan_path(assessment.session.plan),
-    #     error: 'No se puedo crear la Valoración.'
-    #   )
-    # end
-  end
-
-  def edit
-    add_breadcrumb @assessment.title
-    @edit_action = true
   end
 
   def update
-    add_breadcrumb @assessment.title
-    if @assessment.update_attributes(assessment_params)
-      redirect_to @assessment, notice: 'Valoración actualizada exitósamente.'
+    user_is_author = false
+    if params[:author_type] == current_user.class.to_s && params[:author_id] == current_user.id
+      user_is_author = true
+    end
+    if @assessment.update_attributes(assessment_params) && user_is_author
+      redirect_to assessments_url, notice: 'Valoración actualizada exitósamente.'
     else
-      render action: 'edit'
+      redirect_to assessments_url, notice: 'No se pudo actualizar la Valoración.'
     end
   end
 
@@ -64,10 +49,23 @@ class AssessmentsController < ApplicationController
   def assessment_params
     params.require(:assessment).permit(
       :client_id,
-      :trainer_id,
+      :author_type,
+      :author_id,
       :training_session_id,
       :title,
       :description
     )
+  end
+
+  def from_path
+    if request.referer.include?('training_session_plan')
+      training_session_plan_url(@assessment.assessed.plan)
+    elsif request.referer.include?('client')
+      if @assessment.client_id.present?
+        client_url(@assessment.client)
+      else
+        client_url(@assessment.assessed.plan.client)
+      end
+    end
   end
 end

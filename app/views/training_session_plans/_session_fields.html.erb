@@ -1,10 +1,21 @@
 <%# if new record, index_id is replaced with a random unique ID (cocoon's) with javascript %>
 <% index_id = f.object.new_record? ? 'index_id' : f.object.id %>
+<% session_exists_and_has_passed = !f.object.new_record? && f.object.date_and_time.past? %>
+<% bg_class = 'bg-light' if session_exists_and_has_passed %>
+<% bg_class = 'border-primary' if f.object.new_record? %>
 
-<div class='card nested-fields m-4'>
-  <div class='card-header text-right p-2'>
+<div class='card nested-fields m-4 <%= bg_class %>'>
+  <div class='card-header text-right p-2 <%= bg_class %>'>
     <% if f.object.new_record? %>
       <%= link_to_remove_association f, class: 'btn btn-light btn-sm mr-3' do %>
+        <% icon 'fas', 'times' %>
+      <% end %>
+    <% elsif !f.object.date_and_time.past? %>
+      <% confirm_message = "Confirmar eliminar Sesión ##{f.object.build_index}?" %>
+      <%= link_to_remove_association f,
+        data: {confirm: confirm_message},
+        class: 'btn btn-light btn-sm mr-3' do
+      %>
         <% icon 'fas', 'times' %>
       <% end %>
     <% else %>
@@ -19,14 +30,14 @@
         class: 'form-control datetimepicker-input',
         value: f.object.date_and_time.present? ? f.object.date_and_time_with_format : f.object.default_date_and_time_with_format,
         data: { target: "#datetimepicker_date_and_time_#{index_id}" },
-        disabled: f.object&.date_and_time&.past?
+        disabled: session_exists_and_has_passed
       ) %>
       <div class='input-group-append' data-target="#datetimepicker_date_and_time_<%= index_id %>" data-toggle='datetimepicker'>
         <span class='input-group-text'><%= icon 'fas', 'calendar-day' %></span>
       </div>
     </div>
   </div>
-  <% if f.object&.date_and_time&.past? %>
+  <% if session_exists_and_has_passed %>
     <div class='form-group p-4 m-0'>
       <% label_color = f.object.attendance ? 'text-success' : 'text-danger' %>
       <% label_color = '' if f.object.attendance.nil? %>

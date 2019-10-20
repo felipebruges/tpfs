@@ -66,7 +66,8 @@ class TrainingSessionPlansController < ApplicationController
       training_sessions_attributes: [
         :id,
         :date_and_time,
-        :attendance
+        :attendance,
+        :_destroy
       ]
     )
   end

@@ -19,11 +19,13 @@ class TrainingSessionPlan < ApplicationRecord
   belongs_to :trainer
   has_many :training_sessions, inverse_of: :training_session_plan, dependent: :destroy
   accepts_nested_attributes_for :training_sessions,
-                                reject_if: :all_blank
+                                reject_if: :all_blank,
+                                allow_destroy: true
 
   validates_presence_of :reference, :expires_on, :training_sessions_limit
   validates_uniqueness_of :reference
   validates :training_sessions_limit, numericality: { greater_than: 0 }
+  validate :expires_on_not_in_past
   validate :training_sessions_over_limit
 
   before_save :update_active_state_by_number_of_sessions
@@ -60,6 +62,13 @@ class TrainingSessionPlan < ApplicationRecord
 
   private
 
+  def expires_on_not_in_past
+    return unless expires_on
+    if expires_on.past?
+      errors.add(:expires_on, 'no es fecha válida')
+    end
+  end
+
   def training_sessions_over_limit
     return unless training_sessions_limit
     if sessions.size > training_sessions_limit
@@ -68,7 +77,7 @@ class TrainingSessionPlan < ApplicationRecord
   end
 
   def update_active_state_by_number_of_sessions
-    self.active = sessions.size == training_sessions_limit ? true : false
+    self.active = sessions.any?
   end
 
   def plan_date_format(date)

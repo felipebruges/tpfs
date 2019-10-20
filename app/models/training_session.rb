@@ -14,7 +14,7 @@ class TrainingSession < ApplicationRecord
   belongs_to :training_session_plan, counter_cache: true
   has_many :assessments, dependent: :destroy
   validates_presence_of :date_and_time
-  # validate date_and_time < plan.expires_on
+  validate :date_and_time_in_range
 
   def plan
     training_session_plan
@@ -25,11 +25,8 @@ class TrainingSession < ApplicationRecord
   end
 
   def default_date_and_time_with_format
-    if plan.sessions.last.present?
-      session_datetime_format(plan.sessions.last.date_and_time + 1.day)
-    else
-      session_datetime_format(1.day.from_now)
-    end
+    return session_datetime_format(1.day.from_now) if last_session_nil_or_passed?
+    session_datetime_format(last_saved_session.date_and_time + 1.day)
   end
 
   def date
@@ -57,5 +54,20 @@ class TrainingSession < ApplicationRecord
   def session_datetime_format(datetime)
     return nil unless datetime
     datetime.strftime('%A %d/%B/%Y %I:%M %p')
+  end
+
+  def last_saved_session
+    @last_saved_session ||= plan.sessions.reject(&:new_record?).last
+  end
+
+  def last_session_nil_or_passed?
+    last_saved_session.present? ? last_saved_session.date_and_time.past? : true
+  end
+
+  def date_and_time_in_range
+    lower_limit = last_session_nil_or_passed? ? Time.current : last_saved_session.date_and_time
+    unless (lower_limit..plan.expires_on).include?(date_and_time)
+      errors.add(:date_and_time, 'no válida')
+    end
   end
 end

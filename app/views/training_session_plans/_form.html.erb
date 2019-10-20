@@ -1,10 +1,11 @@
+<% plan_exists_and_has_passed = !plan.new_record? && plan.expires_on? && plan.expires_on.past? %>
 <%= form_with model: plan, local: true do |f| %>
 
   <%= render 'layouts/errors', errors: plan.errors if plan.errors.any? %>
 
   <div class='form-group p-4 m-0'>
     <strong><%= f.label :reference, '* Referencia' %></strong>
-    <%= f.text_field :reference, class: 'form-control' %>
+    <%= f.text_field :reference, class: 'form-control', disabled: plan_exists_and_has_passed %>
   </div>
   <div class='form-group p-4 m-0'>
     <strong><%= f.label :client_id, '* Cliente:' %></strong>
@@ -48,9 +49,8 @@
     </div>
   </div>
   <div class='form-group p-4 m-0'>
-    <% disabled = plan.expires_on? && plan.expires_on.past? %>
     <strong><%= f.label :training_sessions_limit, '* Número de sesiones:' %></strong>
-    <%= f.number_field :training_sessions_limit, min: 1, class: 'form-control', disabled: disabled %>
+    <%= f.number_field :training_sessions_limit, min: 1, class: 'form-control', disabled: plan_exists_and_has_passed %>
   </div>
 
   <% if @edit_action %>
@@ -64,12 +64,12 @@
           <span class='badge badge-primary'>
             <span
               id='displayed_sessions_current'
-            ><%= plan.training_sessions_count %></span>/<span
+            ><%= plan.sessions.size %></span>/<span
               id='displayed_sessions_limit'
             ><%= plan.training_sessions_limit %></span>
           </span>
         </div>
-        <% unless plan.sessions_complete? %>
+        <% unless plan.sessions_complete? || plan_exists_and_has_passed %>
           <%= link_to_add_association f, :training_sessions, partial: 'session_fields', class: 'm-4' do %>
             <%= icon 'fas', 'plus' %>&nbsp; Agregar Sesión
           <% end %>

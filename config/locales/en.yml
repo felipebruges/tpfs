@@ -76,6 +76,8 @@ en:
         resource: Sesión
         training_session_plan: Plan
         date_and_time: Fecha y hora
+      training_sessions:
+        date_and_time: Fecha y hora de sesión
       assessment:
         resource: Valoración
         title: Título

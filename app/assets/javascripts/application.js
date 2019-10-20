@@ -20,45 +20,40 @@
 //= require activestorage
 //= require_tree .
 
-// load tooltips & date(time) pickers
-$(function() {
-  // tooltips
-  $('[data-toggle=tooltip]').tooltip();
 
+// tooltips
+$(function() {
+  $('[data-toggle=tooltip]').tooltip();
+});
+
+// load date(time) pickers
+$(function() {
   // load training_session_plan.expires_on date picker
   var disabled_options = { format: 'DD/MMMM/YYYY' };
-  var default_options = {...disabled_options, minDate: Date()};
+  var default_options = {...disabled_options, minDate: moment()};
   $('#datetimepicker_expires_on').find('input').prop('disabled') ?
     $('#datetimepicker_expires_on').datetimepicker(disabled_options) :
     $('#datetimepicker_expires_on').datetimepicker(default_options)
+  // load training_sessions.date_and_time datetime pickers
   load_session_datetime_pickers();
 });
 
-// load training_sessions.date_and_time datetime pickers
 function load_session_datetime_pickers() {
-  // var disabled_options = {
-  //   format: 'dddd DD/MMMM/YYYY hh:mm A',
-  //   icons: {
-  //     time: 'fas fa-clock',
-  //     date: 'fas fa-calendar-alt'
-  //   }
-  // };
-  // var default_options = {...disabled_options, minDate: Date()};
-  // $('[id^=datetimepicker_date_and_time_]').each(function(index, element) {
-  //   if ($(element).find('input').prop('disabled')) {
-  //     $(element).datetimepicker(disabled_options)
-  //   } else {
-  //     $(element).datetimepicker(default_options)
-  //   }
-  // });
-  var default_options = {
+  var disabled_options = {
     format: 'dddd DD/MMMM/YYYY hh:mm A',
     icons: {
       time: 'fas fa-clock',
       date: 'fas fa-calendar-alt'
     }
   };
-  $('[id^=datetimepicker_date_and_time_]').datetimepicker(default_options);
+  var default_options = {...disabled_options, minDate: moment()};
+  $('[id^=datetimepicker_date_and_time_]').each(function(index, element) {
+    if ($(element).find('input').prop('disabled')) {
+      $(element).datetimepicker(disabled_options)
+    } else {
+      $(element).datetimepicker(default_options)
+    }
+  });
 }
 
 // handle nested training sessions when editing plans
@@ -82,9 +77,9 @@ $(function() {
     $('#displayed_sessions_current').html(current_sessions - 1);
   }
 
-  function update_training_session_id() {
-    var coccoon_id = $('.nested-fields:last label').prop('for').match(/\d+/)[0];
-    var current_id = $('.nested-fields:last .input-group.date').prop('id');
+  function update_training_session_id(session) {
+    var coccoon_id = session.find('label').prop('for').match(/\d+/)[0];
+    var current_id = session.find('.input-group.date').prop('id');
     var new_id = current_id.replace('index_id', coccoon_id);
     $('#' + current_id).prop('id', new_id);
     $('#' + new_id + ' input').attr('data-target', '#' + new_id);
@@ -92,7 +87,7 @@ $(function() {
   }
 
   $('#training_sessions').on('cocoon:after-insert', function() {
-    update_training_session_id();
+    update_training_session_id($('.nested-fields:last'));
     check_to_hide_or_show_add_link();
     increment_displayed_sessions();
     load_session_datetime_pickers();
@@ -104,6 +99,9 @@ $(function() {
   });
 
   check_to_hide_or_show_add_link();
+  $('.nested-fields.border-primary').each(function(index, nested_session) {
+    update_training_session_id($(nested_session));
+  });
 });
 
 // validate new/edit modal for Assessments
@@ -128,10 +126,10 @@ $(function() {
   });
 });
 
-// flip collapsibles
+// flip collapsibles' icon
 $(function() {
   $('[id^=accordion-].accordion').on('shown.bs.collapse', function() {
-    $(this).find('.show').parent().find('i').addClass('fa-caret-up');
+    $(this).find('.show').parent().find('i').first().addClass('fa-caret-up');
   })
   $('[id^=accordion-].accordion').on('hidden.bs.collapse', function() {
     $(this).find('i').removeClass('fa-caret-up');

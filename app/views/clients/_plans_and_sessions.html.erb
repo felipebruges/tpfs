@@ -19,6 +19,9 @@
         <span class='badge badge-lg badge-secondary'>
           <%= plan.training_sessions_count %> SESIONES
         </span>
+        <span class='badge badge-lg badge-secondary'>
+          <%= icon('fas', 'clock') %> <%= plan.expires_on_short_format %>
+        </span>
       </div>
       <div
         id='collapse-<%= plan.id %>'

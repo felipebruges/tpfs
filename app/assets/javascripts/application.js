@@ -21,14 +21,14 @@
 //= require_tree .
 
 
-// tooltips
+// tooltips // ---------------------------------------------------------------------------
 $(function() {
   $('[data-toggle=tooltip]').tooltip();
 });
 
-// load date(time) pickers
+// load date(time) pickers // ------------------------------------------------------------
 $(function() {
-  // load training_session_plan.expires_on date picker
+  // load plan.expires_on date picker
   var disabled_options = { format: 'DD/MMMM/YYYY' };
   var default_options = {...disabled_options, minDate: moment()};
   $('#datetimepicker_expires_on').find('input').prop('disabled') ?
@@ -56,7 +56,7 @@ function load_session_datetime_pickers() {
   });
 }
 
-// handle nested training sessions when editing plans
+// handle nested training sessions when editing plans // ---------------------------------
 $(function() {
   function check_to_hide_or_show_add_link() {
     var sessions_limit = parseInt($('#displayed_sessions_limit').html());
@@ -104,7 +104,7 @@ $(function() {
   });
 });
 
-// validate new/edit modal for Assessments
+// validate new/edit modal for Assessments // --------------------------------------------
 $(function() {
   $('.assessment-submit').click(function() {
     var form = $(this).parent().parent();
@@ -126,7 +126,20 @@ $(function() {
   });
 });
 
-// flip collapsibles' icon
+// validate new Plan notification // -----------------------------------------------------
+$(function() {
+  $('.notification-submit').click(function() {
+    var check_for_client = $('#notification_recipients_client').prop('checked');
+    var check_for_trainer = $('#notification_recipients_trainer').prop('checked');
+    if ( !check_for_client && !check_for_trainer ) {
+      $('#notification_recipients_client').focus();
+      return false;
+    }
+    else { return true; }
+  });
+});
+
+// flip collapsibles' icon // ------------------------------------------------------------
 $(function() {
   $('[id^=accordion-].accordion').on('shown.bs.collapse', function() {
     $(this).find('.show').parent().find('i').first().addClass('fa-caret-up');

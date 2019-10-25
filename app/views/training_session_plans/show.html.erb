@@ -1,3 +1,5 @@
+<%= render 'new_notification_modal', plan: @plan %>
+
 <% @plan.sessions.each_with_index do |session, session_index| %>
   <% if session.date_and_time.past? %>
     <% session_index += 1 %>
@@ -11,7 +13,19 @@
 
 <div class='card'>
   <div class='card-header'>
-    <h2><%= @plan.reference %></h2>
+    <h2>
+      <%= @plan.reference %>&nbsp;&nbsp;
+      <% if @plan.active? %>
+        <span data-toggle='modal' data-target='#plan_new_notification_<%= @plan.id %>'>
+          <%= button_tag(
+            icon('far', 'bell'),
+            class: 'btn btn-sm btn-outline-primary',
+            title: 'Nueva notificación',
+            data: { toggle: 'tooltip', placement: 'top' }
+          ) %>
+        </span>
+      <% end %>
+    </h2>
   </div>
   <ul class='list-group list-group-flush'>
     <li class='list-group-item'>

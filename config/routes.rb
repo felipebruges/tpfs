@@ -9,7 +9,9 @@ Rails.application.routes.draw do
   root 'clients#index'
 
   resources :trainers
-  resources :training_session_plans
+  resources :training_session_plans, path: 'plans' do
+    resource :notification, only: :create, controller: 'plans/notifications'
+  end
   resources :training_sessions, only: :update
   resources :assessments
 end

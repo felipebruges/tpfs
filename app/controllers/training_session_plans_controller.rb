@@ -1,6 +1,6 @@
 class TrainingSessionPlansController < ApplicationController
   add_breadcrumb 'Planes', :training_session_plans_url
-  before_action :get_training_session_plan, only: %i[show edit update destroy]
+  before_action :get_plan, only: %i[show edit update destroy]
 
   def index
     @plans = TrainingSessionPlan.order(:created_at).page(params[:page]).per(params[:per])
@@ -18,7 +18,7 @@ class TrainingSessionPlansController < ApplicationController
   end
 
   def create
-    @plan = TrainingSessionPlan.new(training_session_plan_params)
+    @plan = TrainingSessionPlan.new(plan_params)
 
     if @plan.save
       redirect_to edit_training_session_plan_url(@plan),
@@ -35,7 +35,7 @@ class TrainingSessionPlansController < ApplicationController
 
   def update
     add_breadcrumb @plan.reference
-    if @plan.update_attributes(training_session_plan_params)
+    if @plan.update_attributes(plan_params)
       redirect_to @plan, notice: 'Plan actualizado exitósamente.'
     else
       @edit_action = true
@@ -50,11 +50,11 @@ class TrainingSessionPlansController < ApplicationController
 
   private
 
-  def get_training_session_plan
+  def get_plan
     @plan ||= TrainingSessionPlan.find(params[:id])
   end
 
-  def training_session_plan_params
+  def plan_params
     params.require(:training_session_plan).permit(
       :reference,
       :client_id,

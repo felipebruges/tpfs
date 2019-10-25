@@ -60,10 +60,21 @@ class TrainingSessionPlan < ApplicationRecord
     training_sessions_limit == training_sessions_count
   end
 
+  def create_ics
+    ical = Icalendar::Calendar.new
+    sessions.each_with_index do |session, index|
+      event = ical.event
+      event.dtstart = Icalendar::Values::DateTime.new(session.date_and_time)
+      event.summary = "#{reference}: Sesión ##{index + 1}"
+    end
+    ical.publish
+    ical.to_ical
+  end
+
   private
 
   def expires_on_not_in_past
-    return unless expires_on
+    return unless expires_on.present? && expires_on_changed?
     if expires_on.past?
       errors.add(:expires_on, 'no es fecha válida')
     end

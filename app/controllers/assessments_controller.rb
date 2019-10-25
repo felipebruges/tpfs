@@ -58,7 +58,7 @@ class AssessmentsController < ApplicationController
   end
 
   def from_path
-    if request.referer.include?('training_session_plan')
+    if request.referer.include?('plan')
       training_session_plan_url(@assessment.assessed.plan)
     elsif request.referer.include?('client')
       if @assessment.client_id.present?

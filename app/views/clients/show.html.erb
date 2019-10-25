@@ -1,4 +1,5 @@
 <%= render 'new_assessment_modal', client: @client %>
+
 <% @client_sessions.each do |session| %>
   <% if session.date_and_time.past? %>
     <% if session.attendance.nil? %>

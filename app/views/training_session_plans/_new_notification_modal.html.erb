@@ -1,0 +1,57 @@
+<div
+  class='modal fade'
+  id='plan_new_notification_<%= plan.id %>'
+  tabindex='-1'
+  role='dialog'
+  aria-labelledby='plan_new_notification_<%= plan.id %>_label'
+  aria-hidden='true'
+>
+  <div class='modal-dialog modal-dialog-centered modal-lg' role='document'>
+    <div class='modal-content'>
+      <div class='modal-header'>
+        <h5 class='modal-title' id='plan_new_notification_<%= plan.id %>_label'>
+          Nueva notificación
+        </h5>
+        <button type='button' class='close' data-dismiss='modal' aria-label='Close'>
+          <span aria-hidden='true'>&times;</span>
+        </button>
+      </div>
+      <%= form_with(
+        url: training_session_plan_notification_path(training_session_plan_id: @plan),
+        scope: :notification,
+        local: true
+      ) do |f| %>
+        <div class='modal-body'>
+          <p>Se enviará una invitación por correo del plan <strong><%= @plan.reference %></strong> con el horario de sus sesiones. Notificar a:</p>
+          <div class='py-2'>
+            <div class='form-check mb-1'>
+              <%= f.check_box :recipients, {multiple: true, class: 'form-check-input'}, 'client', nil %>
+              &nbsp;<%= icon 'far', 'envelope' %>&nbsp;
+              <% label_text = '<small><strong>CLIENTE:</strong></small> ' %>
+              <% label_text += link_to @plan.client.full_name, client_path(@plan.client) %>
+              <% label_text += " (#{@plan.client.email})" %>
+              <strong><%= f.label :recipients_client, label_text.html_safe, class: 'form-check-label' %></strong>
+            </div>
+            <div class='form-check mb-1 mt-3'>
+              <%= f.check_box :recipients, {multiple: true, class: 'form-check-input'}, 'trainer', nil %>
+              &nbsp;<%= icon 'far', 'envelope' %>&nbsp;
+              <% label_text = '<small><strong>ENTRENADOR:</strong></small> ' %>
+              <% label_text += link_to @plan.trainer.full_name, trainer_path(@plan.trainer) %>
+              <% label_text += " (#{@plan.trainer.email})" %>
+              <strong><%= f.label :recipients_trainer, label_text.html_safe, class: 'form-check-label' %></strong>
+            </div>
+          </div>
+        </div>
+        <div class='modal-footer'>
+          <button type='button' class='btn btn-outline-secondary' data-dismiss='modal'>
+            <small><strong>CANCELAR</strong></small>
+          </button>
+          <%= button_tag type: :submit, class: 'btn btn-primary notification-submit' do %>
+            <%= icon 'fas', 'bell' %>&nbsp;
+            <small><strong>NOTIFICAR</strong></small>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

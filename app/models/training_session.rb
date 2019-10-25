@@ -39,7 +39,7 @@ class TrainingSession < ApplicationRecord
     date_and_time.strftime('%I:%M %p')
   end
 
-  # THIS IS DIRTY AND LAZY
+  # THIS IS DIRTY AND LAZY !!!
   def build_index
     index = 0
     plan.sessions.each do |sess|
@@ -65,6 +65,7 @@ class TrainingSession < ApplicationRecord
   end
 
   def date_and_time_in_range
+    return unless date_and_time.present? && date_and_time_changed?
     lower_limit = last_session_nil_or_passed? ? Time.current : last_saved_session.date_and_time
     unless (lower_limit..plan.expires_on).include?(date_and_time)
       errors.add(:date_and_time, 'no válida')

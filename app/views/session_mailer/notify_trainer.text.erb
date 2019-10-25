@@ -1,0 +1,19 @@
+Invitación: Plan de entrenamiento
+-----------------------------------------
+
+Hola, <%= @plan.client.full_name %>, tienes una inscripción de sesiones de entrenamiento con Trilogy Colombia. Éstos son los detalles:
+
+- Plan: <%= @plan.reference %>
+- Cliente: <%= @plan.client.full_name %>
+- Expira: <%= @plan.expires_on_long_format %>
+- Total de sesiones: <%= @plan.training_sessions_count %>
+
+<% @plan.sessions.each_with_index do |session, index| %>
+- Sesión #<%= index + 1 %>
+  - Fecha: <%= session.date %>
+  - Hora: <%= session.time %>
+<% end %>
+
+---
+
+Trilogy Colombia | <%= @site_url %>

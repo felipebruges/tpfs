@@ -12,6 +12,7 @@ gem 'cocoon', '~> 1.2.14'                            # nested forms
 gem 'devise', '~> 4.7.0'                             # user authentication
 gem 'devise-bootstrap-views', '~> 1.1.0'             # Bootstrap'd devise views
 gem 'font-awesome-sass', '~> 5.9.0'                  # icon library
+gem 'icalendar', '~> 2.5.3'                          # generating ICS files
 gem 'jquery-rails', '~> 4.3.5'                       # jQuery with Rails
 gem 'pg', '~> 1.1.4'                                 # PostgreSQL
 gem 'puma', '~> 3.12.1'                              # app server

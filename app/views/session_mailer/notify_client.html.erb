@@ -1,0 +1,21 @@
+<h1>Invitación: Plan de entrenamiento</h1>
+
+<p>Hola, <%= @plan.client.full_name %>, tienes una inscripción de sesiones de entrenamiento con <strong>Trilogy Colombia</strong>. Éstos son los detalles:</p>
+
+<p>Plan de entrenamiento: <strong><%= @plan.reference %></strong></p>
+<p>Entrenador: <strong><%= @plan.trainer.full_name %></strong></p>
+<p>Expira: <strong><%= @plan.expires_on_long_format %></strong></p>
+<p>Total de sesiones: <strong><%= @plan.training_sessions_count %></strong></p>
+<ul>
+  <% @plan.sessions.each_with_index do |session, index| %>
+    <li><strong>Sesión #<%= index + 1 %></strong></li>
+    <ul>
+      <li>Fecha: <strong><%= session.date %></strong></li>
+      <li>Hora: <strong><%= session.time %></strong></li>
+    </ul>
+  <% end %>
+</ul>
+
+<hr>
+
+<p><%= link_to 'Trilogy Colombia', @site_url %></p>

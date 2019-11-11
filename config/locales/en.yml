@@ -47,18 +47,21 @@ en:
     attributes:
       user:
         resource: Usuario
+        first_names: Nombres
+        last_names: Apellidos
+        document_id: Documento
+        role: Rol
+        phone: Teléfono
+        assessments: Valoraciones
+        password: Contraseña
+        password_confirmation: Confirmar contraseña
+      trainer:
+        resource: Entrenador
       client:
         resource: Cliente
         first_names: Nombres
         last_names: Apellidos
         document_id: Documento
-      trainer:
-        resource: Entrenador
-        first_names: Nombres
-        last_names: Apellidos
-        document_id: Documento
-        password: Contraseña
-        password_confirmation: Confirmar contraseña
       trainer_references:
         resource: Referencia
         first_names: Nombres de referencia

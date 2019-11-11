@@ -15,7 +15,7 @@
 
 class Assessment < ApplicationRecord
   belongs_to :client, optional: true
-  belongs_to :author, polymorphic: true
+  belongs_to :author, polymorphic: true ##################################################
   belongs_to :training_session, optional: true
 
   validates_presence_of :author, :title, :description

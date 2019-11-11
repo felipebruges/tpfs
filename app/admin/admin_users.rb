@@ -3,9 +3,8 @@ ActiveAdmin.register AdminUser do
   permit_params :email, :password, :password_confirmation
 
   filter :email
-  filter :current_sign_in_at
-  filter :sign_in_count
   filter :created_at
+  filter :updated_at
 
   controller do
     def update_resource(resource, params)

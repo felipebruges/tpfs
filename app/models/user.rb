@@ -13,8 +13,8 @@
 #  first_names            :string           default(""), not null
 #  last_names             :string           default(""), not null
 #  role                   :integer          default("user")
-#  document_id            :string           default(""), not null
 #  phone                  :string
+#  document_id            :string
 #
 
 class User < ApplicationRecord
@@ -24,32 +24,26 @@ class User < ApplicationRecord
 
   enum role: { user: 0, trainer: 1 }
 
-  def self.roles_for_select
-    [
-      ['Usuario', 0],
-      ['Entrenador', 1]
-    ]
-  end
+  ROLES_FOR_SELECT = [['Usuario', 0], ['Entrenador', 1]]
 
   ### === Trainer ==== ###
 
   # has_many :clients
   # has_many :training_session_plans
   # has_many :assessments, as: :author
-  # has_many :trainer_references, inverse_of: :trainer, dependent: :destroy
-  # accepts_nested_attributes_for :trainer_references,
-  #                               reject_if: :all_blank,
-  #                               allow_destroy: true
+  has_many :trainer_references, dependent: :destroy
+  accepts_nested_attributes_for :trainer_references,
+                                reject_if: :all_blank,
+                                allow_destroy: true
 
-  # validates_presence_of :document_id
-  # validates_uniqueness_of :document_id
+  validates_uniqueness_of :document_id, allow_blank: true
   # validate :family_and_personal_references
 
   # before_create :format_document_id
 
-  # def references
-  #   trainer_references
-  # end
+  def references
+    trainer_references
+  end
 
   # private
 

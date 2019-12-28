@@ -22,9 +22,10 @@
             <strong><%= f.label :attendance, 'Asistencia:' %></strong>
             <%= f.select(
               :attendance,
-              options_for_select([['Sí asistió', true], ['No asistió', false]]),
+              options_for_select(TrainingSession::ATTENDANCE_OPTIONS),
               {},
-              class: 'custom-select'
+              class: 'custom-select',
+              id: "training_session_attendance_#{session_index}"
             ) %>
           </div>
         </div>

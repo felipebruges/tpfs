@@ -45,7 +45,7 @@
       <%= f.select(
         :attendance,
         options_for_select(
-          [['Sí asistió', true], ['No asistió', false]],
+          TrainingSession::ATTENDANCE_OPTIONS,
           selected: f.object.new_record? ? nil : f.object.attendance
         ),
         { include_blank: true },

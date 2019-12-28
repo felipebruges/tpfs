@@ -5,18 +5,19 @@
 #  id                      :bigint           not null, primary key
 #  reference               :string           not null
 #  client_id               :bigint
-#  trainer_id              :bigint
 #  expires_on              :date             not null
 #  active                  :boolean          default(FALSE)
 #  training_sessions_limit :integer          not null
 #  training_sessions_count :integer          default(0)
 #  created_at              :datetime         not null
 #  updated_at              :datetime         not null
+#  user_id                 :bigint
 #
 
 class TrainingSessionPlan < ApplicationRecord
+  include BelongsToTrainer
+
   belongs_to :client
-  belongs_to :trainer
   has_many :training_sessions, inverse_of: :training_session_plan, dependent: :destroy
   accepts_nested_attributes_for :training_sessions,
                                 reject_if: :all_blank,

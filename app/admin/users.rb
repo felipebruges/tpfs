@@ -4,7 +4,7 @@ ActiveAdmin.register User do
                 :password_confirmation
 
   filter :email
-  filter :role, as: :select, collection: proc { User.roles_for_select }
+  filter :role, as: :select, collection: proc { User::ROLES_FOR_SELECT }
   filter :first_names
   filter :last_names
   filter :document_id

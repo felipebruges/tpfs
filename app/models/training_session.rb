@@ -13,6 +13,9 @@
 class TrainingSession < ApplicationRecord
   belongs_to :training_session_plan, counter_cache: true
   has_many :assessments, dependent: :destroy
+
+  ATTENDANCE_OPTIONS = [['Sí asistió', true], ['No asistió', false]]
+
   validates_presence_of :date_and_time
   validate :date_and_time_in_range
 

@@ -11,7 +11,6 @@
 #  health_provider :string
 #  created_at      :datetime         not null
 #  updated_at      :datetime         not null
-#  trainer_id      :bigint
 #
 
 class Client < ApplicationRecord

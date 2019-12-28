@@ -3,7 +3,7 @@ class TrainersController < ApplicationController
   before_action :get_trainer, only: %i[show edit update destroy]
 
   def index
-    @trainers = Trainer.order(:created_at).page(params[:page]).per(params[:per])
+    @trainers = User.trainer.order(:created_at).page(params[:page]).per(params[:per])
   end
 
   def show
@@ -11,14 +11,14 @@ class TrainersController < ApplicationController
   end
 
   def new
-    @trainer = Trainer.new
+    @trainer = User.trainer.new
   end
 
   def create
-    @trainer = Trainer.new(trainer_params)
+    @trainer = User.trainer.new(trainer_params)
 
     if @trainer.save
-      redirect_to @trainer, notice: 'Entrenador creado exitósamente.'
+      redirect_to trainer_url(@trainer), notice: 'Entrenador creado exitósamente.'
     else
       render action: 'new'
     end
@@ -32,7 +32,7 @@ class TrainersController < ApplicationController
   def update
     add_breadcrumb @trainer.full_name
     if @trainer.update_attributes(trainer_params)
-      redirect_to @trainer, notice: 'Entrenador actualizado exitósamente.'
+      redirect_to trainer_url(@trainer), notice: 'Entrenador actualizado exitósamente.'
     else
       @edit_action = true
       render action: 'edit'
@@ -47,11 +47,11 @@ class TrainersController < ApplicationController
   private
 
   def get_trainer
-    @trainer ||= Trainer.find(params[:id])
+    @trainer ||= User.trainer.find(params[:id])
   end
 
   def trainer_params
-    params.require(:trainer).permit(
+    params.require(:user).permit(
       :first_names,
       :last_names,
       :email,

@@ -17,17 +17,18 @@
         </button>
       </div>
       <%= form_with model: Assessment.new, local: true do |f| %>
-        <%= f.hidden_field :training_session_id, value: session.id %>
-        <%= f.hidden_field :author_type, value: current_user.class.to_s %>
-        <%= f.hidden_field :author_id, value: current_user.id %>
+        <% unique_id = "#{session.plan.id}_#{session.id}" %>
+        <%= f.hidden_field :training_session_id, value: session.id, id: "assessment_training_session_id_#{unique_id}" %>
+        <%= f.hidden_field :author_type, value: current_user.class.to_s, id: "assessment_author_type_#{unique_id}" %>
+        <%= f.hidden_field :author_id, value: current_user.id, id: "assessment_author_id_#{unique_id}" %>
         <div class='modal-body'>
           <div class='form-group p-3'>
-            <strong><%= f.label :title, '* Título' %></strong>
-            <%= f.text_field :title, class: 'form-control' %>
+            <strong><%= f.label :title, '* Título', id: "assessment_title_#{unique_id}" %></strong>
+            <%= f.text_field :title, class: 'form-control', id: "assessment_title_#{unique_id}" %>
           </div>
           <div class='form-group p-3'>
-            <strong><%= f.label :description, '* Descripción' %></strong>
-            <%= f.text_area :description, class: 'form-control', rows: 6 %>
+            <strong><%= f.label :description, '* Descripción', id: "assessment_description_#{unique_id}" %></strong>
+            <%= f.text_area :description, class: 'form-control', id: "assessment_description_#{unique_id}", rows: 6 %>
           </div>
         </div>
         <div class='modal-footer'>

@@ -23,7 +23,7 @@ class Trainer < ApplicationRecord
   has_many :clients
   has_many :training_session_plans
   has_many :assessments, as: :author
-  has_many :trainer_references, inverse_of: :trainer, dependent: :destroy
+  has_many :trainer_references, dependent: :destroy
   accepts_nested_attributes_for :trainer_references,
                                 reject_if: :all_blank,
                                 allow_destroy: true

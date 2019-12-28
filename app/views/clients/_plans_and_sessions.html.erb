@@ -22,6 +22,11 @@
         <span class='badge badge-lg badge-secondary'>
           <%= icon('fas', 'clock') %> <%= plan.expires_on_short_format %>
         </span>
+        <%= link_to trainer_path(plan.trainer), style: ':hover { text-docoration:none; }' do %>
+          <span class='badge badge-lg badge-secondary'>
+            <%= icon('fas', 'user-ninja') %> <%= plan.trainer.full_name.upcase %>
+          </span>
+        <% end %>
       </div>
       <div
         id='collapse-<%= plan.id %>'

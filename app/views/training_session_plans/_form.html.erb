@@ -23,9 +23,9 @@
   <div class='form-group p-4 m-0'>
     <strong><%= f.label :trainer_id, '* Entrenador:' %></strong>
     <%= f.select(
-      :trainer_id,
+      :user_id,
       options_for_select(
-        Trainer.order(:first_names).map{ |trainer| [trainer.full_name, trainer.id] },
+        User.trainer.order(:first_names).map{ |trainer| [trainer.full_name, trainer.id] },
         selected: f.object.new_record? ? nil : f.object.trainer.id
       ),
       {},

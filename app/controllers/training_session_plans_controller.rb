@@ -58,7 +58,7 @@ class TrainingSessionPlansController < ApplicationController
     params.require(:training_session_plan).permit(
       :reference,
       :client_id,
-      :trainer_id,
+      :user_id,
       :expires_on,
       :training_sessions_limit,
       :training_sessions_time,

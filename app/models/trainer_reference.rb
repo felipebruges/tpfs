@@ -3,17 +3,18 @@
 # Table name: trainer_references
 #
 #  id          :bigint           not null, primary key
-#  trainer_id  :bigint
 #  first_names :string           not null
 #  last_names  :string           not null
 #  phone       :string           not null
 #  kind        :integer          default("family"), not null
 #  created_at  :datetime         not null
 #  updated_at  :datetime         not null
+#  user_id     :bigint
 #
 
 class TrainerReference < ApplicationRecord
-  belongs_to :trainer
+  include BelongsToTrainer
+
   enum kind: { family: 0, personal: 1 }
   KIND_OPTIONS = [['Familiar', 'family'], ['Personal', 'personal']]
 

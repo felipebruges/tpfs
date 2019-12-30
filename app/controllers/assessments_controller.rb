@@ -25,7 +25,7 @@ class AssessmentsController < ApplicationController
 
   def update
     user_is_author = false
-    if params[:author_type] == current_user.class.to_s && params[:author_id] == current_user.id
+    if assessment_params[:user_id] && assessment_params[:user_id].to_i == current_user.id
       user_is_author = true
     end
     if @assessment.update_attributes(assessment_params) && user_is_author
@@ -49,8 +49,7 @@ class AssessmentsController < ApplicationController
   def assessment_params
     params.require(:assessment).permit(
       :client_id,
-      :author_type,
-      :author_id,
+      :user_id,
       :training_session_id,
       :title,
       :description

@@ -16,7 +16,7 @@
 #  updated_at             :datetime         not null
 #
 
-class Trainer < ApplicationRecord
+class Trainer < ApplicationRecord ###################### THIS MODEL IS MARKED FOR DELETION
   include AppPerson
   devise :database_authenticatable, :recoverable, :rememberable, :validatable
 

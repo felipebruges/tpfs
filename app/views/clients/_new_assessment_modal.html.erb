@@ -18,8 +18,7 @@
       </div>
       <%= form_with model: Assessment.new, local: true do |f| %>
         <%= f.hidden_field :client_id, value: @client.id %>
-        <%= f.hidden_field :author_type, value: current_user.class.to_s %>
-        <%= f.hidden_field :author_id, value: current_user.id %>
+        <%= f.hidden_field :user_id, value: current_user.id %>
         <div class='modal-body'>
           <div class='form-group p-3'>
             <strong><%= f.label :title, '* Título' %></strong>

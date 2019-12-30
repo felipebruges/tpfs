@@ -19,8 +19,7 @@
       <%= form_with model: Assessment.new, local: true do |f| %>
         <% unique_id = "#{session.plan.id}_#{session.id}" %>
         <%= f.hidden_field :training_session_id, value: session.id, id: "assessment_training_session_id_#{unique_id}" %>
-        <%= f.hidden_field :author_type, value: current_user.class.to_s, id: "assessment_author_type_#{unique_id}" %>
-        <%= f.hidden_field :author_id, value: current_user.id, id: "assessment_author_id_#{unique_id}" %>
+        <%= f.hidden_field :user_id, value: current_user.id, id: "assessment_user_id_#{unique_id}" %>
         <div class='modal-body'>
           <div class='form-group p-3'>
             <strong><%= f.label :title, '* Título', id: "assessment_title_#{unique_id}" %></strong>

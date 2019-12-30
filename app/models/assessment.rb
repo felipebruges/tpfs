@@ -4,21 +4,24 @@
 #
 #  id                  :bigint           not null, primary key
 #  client_id           :bigint
-#  author_type         :string
-#  author_id           :bigint
 #  training_session_id :bigint
 #  title               :string
 #  description         :text             not null
 #  created_at          :datetime         not null
 #  updated_at          :datetime         not null
+#  user_id             :bigint
 #
 
 class Assessment < ApplicationRecord
+  belongs_to :user
   belongs_to :client, optional: true
-  belongs_to :author, polymorphic: true ##################################################
   belongs_to :training_session, optional: true
 
-  validates_presence_of :author, :title, :description
+  validates_presence_of :user, :title, :description
+
+  def author
+    user
+  end
 
   def assessed
     training_session.present? ? training_session : client

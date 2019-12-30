@@ -34,23 +34,25 @@
             <strong>Por:</strong>
             <small><strong>
               <%= I18n.t(
-                "activerecord.attributes.#{assessment.author_type.downcase}.resource"
+                "activerecord.attributes.#{assessment.author.role}.resource"
               ).upcase %>
             </strong></small>
-            <% if assessment.author_type == 'User' %>
+            <% if assessment.author.user? %>
               <span data-toggle='tooltip' data-placement='top' title='<%= assessment.author.email %>'>
                 (<%= assessment.author.full_name %>)
               </span>
-            <% elsif assessment.author_type == 'Trainer' %>
+            <% elsif assessment.author.trainer? %>
               (<%= link_to assessment.author.full_name, trainer_path(assessment.author) %>)
             <% end %>
           </li>
           <li class='list-group-item'>
             <strong>Fecha:</strong>
             <%= assessment.created_at_with_format %>&nbsp;
-            <small class='text-muted'>
-              (EDITADO: <%= assessment.updated_at_with_format %>)
-            </small>
+            <% if assessment.created_at != assessment.updated_at %>
+              <small class='text-muted'>
+                (EDITADO: <%= assessment.updated_at_with_format %>)
+              </small>
+            <% end %>
           </li>
           <li class='list-group-item'>
             <strong>Título:</strong>

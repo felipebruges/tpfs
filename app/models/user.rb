@@ -19,6 +19,7 @@
 
 class User < ApplicationRecord
   include AppPerson
+
   devise :database_authenticatable, :recoverable, :rememberable, :validatable
   has_many :assessments, as: :author
 
@@ -26,36 +27,42 @@ class User < ApplicationRecord
 
   ROLES_FOR_SELECT = [['Usuario', 0], ['Entrenador', 1]]
 
-  ### === Trainer ==== ###
+  ########### ########### ########### === Trainer ==== ########### ########### ###########
 
-  # has_many :clients
-  # has_many :training_session_plans
-  # has_many :assessments, as: :author
+  has_many :training_session_plans
+  has_many :assessments
   has_many :trainer_references, dependent: :destroy
   accepts_nested_attributes_for :trainer_references,
                                 reject_if: :all_blank,
                                 allow_destroy: true
 
   validates_uniqueness_of :document_id, allow_blank: true
-  # validate :family_and_personal_references
+  validate :presence_of_document_id_for_trainers
+  validate :family_and_personal_references
 
-  # before_create :format_document_id
+  before_create :format_document_id
 
   def references
     trainer_references
   end
 
-  # private
+  private
 
-  # def format_document_id
-  #   return if document_id.blank?
-  #   self.document_id = document_id.squish
-  # end
+  def family_and_personal_references
+    if references.select{ |ref| ref.family? }.size == 0 ||
+       references.select{ |ref| ref.personal? }.size == 0
+      errors.add(:base, 'Se necesita al menos una referencia personal y familiar')
+    end
+  end
 
-  # def family_and_personal_references
-  #   if references.select{ |ref| ref.family? }.size == 0 ||
-  #      references.select{ |ref| ref.personal? }.size == 0
-  #     errors.add(:base, 'Se necesita al menos una referencia personal y familiar')
-  #   end
-  # end
+  def presence_of_document_id_for_trainers
+    if document_id.blank? && trainer?
+      errors.add(:document_id, 'no puede estar en blanco')
+    end
+  end
+
+  def format_document_id
+    return if document_id.blank?
+    self.document_id = document_id.squish
+  end
 end

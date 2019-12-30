@@ -42,14 +42,14 @@
           <td>
             <small><strong>
               <%= I18n.t(
-                "activerecord.attributes.#{assessment.author_type.downcase}.resource"
+                "activerecord.attributes.#{assessment.author.role}.resource"
               ).upcase %>:
             </strong></small>
-            <% if assessment.author_type == 'User' %>
+            <% if assessment.author.user? %>
               <span data-toggle='tooltip' data-placement='top' title='<%= assessment.author.email %>'>
                 <%= assessment.author.full_name %>
               </span>
-            <% elsif assessment.author_type == 'Trainer' %>
+            <% elsif assessment.author.trainer? %>
               <%= link_to assessment.author.full_name, trainer_path(assessment.author) %>
             <% end %>
           </td>

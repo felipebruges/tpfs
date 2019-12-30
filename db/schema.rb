@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2019_12_28_155611) do
+ActiveRecord::Schema.define(version: 2019_12_28_222002) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -29,16 +29,15 @@ ActiveRecord::Schema.define(version: 2019_12_28_155611) do
 
   create_table "assessments", force: :cascade do |t|
     t.bigint "client_id"
-    t.string "author_type"
-    t.bigint "author_id"
     t.bigint "training_session_id"
     t.string "title"
     t.text "description", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["author_type", "author_id"], name: "index_assessments_on_author_type_and_author_id"
+    t.bigint "user_id"
     t.index ["client_id"], name: "index_assessments_on_client_id"
     t.index ["training_session_id"], name: "index_assessments_on_training_session_id"
+    t.index ["user_id"], name: "index_assessments_on_user_id"
   end
 
   create_table "clients", force: :cascade do |t|
@@ -124,8 +123,7 @@ ActiveRecord::Schema.define(version: 2019_12_28_155611) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
-  add_foreign_key "assessments", "clients"
-  add_foreign_key "assessments", "training_sessions"
+  add_foreign_key "assessments", "users"
   add_foreign_key "trainer_references", "users"
   add_foreign_key "training_session_plans", "clients"
   add_foreign_key "training_session_plans", "users"

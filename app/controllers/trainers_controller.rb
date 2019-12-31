@@ -1,6 +1,7 @@
 class TrainersController < ApplicationController
   add_breadcrumb 'Entrenadores', :trainers_url
   before_action :get_trainer, only: %i[show edit update destroy]
+  before_action :trainer_cannot_edit_trainer, only: %i[new create edit update destroy]
 
   def index
     @trainers = User.trainer.order(:created_at).page(params[:page]).per(params[:per])
@@ -68,5 +69,11 @@ class TrainersController < ApplicationController
         :_destroy
       ]
     )
+  end
+
+  def trainer_cannot_edit_trainer
+    if current_user.trainer?
+      redirect_to trainers_url, notice: 'Acceso no autorizado'
+    end
   end
 end

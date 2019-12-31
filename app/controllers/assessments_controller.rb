@@ -1,6 +1,7 @@
 class AssessmentsController < ApplicationController
   add_breadcrumb 'Valoraciones', :assessments_url
   before_action :get_assessment, only: %i[show edit update destroy]
+  before_action :only_author_updates, only: %i[update destroy]
 
   def index
     @assessments = Assessment.order('created_at desc')
@@ -24,11 +25,7 @@ class AssessmentsController < ApplicationController
   end
 
   def update
-    user_is_author = false
-    if assessment_params[:user_id] && assessment_params[:user_id].to_i == current_user.id
-      user_is_author = true
-    end
-    if @assessment.update_attributes(assessment_params) && user_is_author
+    if @assessment.update_attributes(assessment_params)
       redirect_to assessments_url, notice: 'Valoración actualizada exitósamente.'
     else
       redirect_to assessments_url, notice: 'No se pudo actualizar la Valoración.'
@@ -65,6 +62,12 @@ class AssessmentsController < ApplicationController
       else
         client_url(@assessment.assessed.plan.client)
       end
+    end
+  end
+
+  def only_author_updates
+    if @assessment.author.id != current_user.id
+      redirect_to assessments_url, notice: 'Acceso no autorizado'
     end
   end
 end

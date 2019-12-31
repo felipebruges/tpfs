@@ -16,14 +16,22 @@
         <span class='h4 align-middle mb-0'>
           <%= link_to plan.reference, training_session_plan_path(plan) %>&nbsp;
         </span>
-        <span class='badge badge-lg badge-secondary'>
-          <%= plan.training_sessions_count %> SESIONES
+        <span class='badge badge-secondary' title='Sesiones'>
+          <%= plan.training_sessions_count %>
+          <%= plan.training_sessions_count == 1 ? 'SESIÓN' : 'SESIONES' %>
         </span>
-        <span class='badge badge-lg badge-secondary'>
-          <%= icon('fas', 'clock') %> <%= plan.expires_on_short_format %>
+        <% if plan.expires_on.past? %>
+          <% title = 'Expiró en' %>
+          <% icon_type = 'far' %>
+        <% else %>
+          <% title = 'Expira en' %>
+          <% icon_type = 'fas' %>
+        <% end %>
+        <span class='badge badge-secondary' title="<%= title %>">
+          <%= icon(icon_type, 'clock') %> <%= plan.expires_on_short_format %>
         </span>
-        <%= link_to trainer_path(plan.trainer), style: ':hover { text-docoration:none; }' do %>
-          <span class='badge badge-lg badge-secondary'>
+        <%= link_to trainer_path(plan.trainer) do %>
+          <span class='badge badge-secondary' title='Entrenador'>
             <%= icon('fas', 'user-ninja') %> <%= plan.trainer.full_name.upcase %>
           </span>
         <% end %>

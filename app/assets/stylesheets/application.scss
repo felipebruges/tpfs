@@ -52,3 +52,7 @@
 .text-gray {
   color: lighten(black, 50%);
 }
+
+a .badge:hover {
+  background-color: darken($secondary, 10%);
+}

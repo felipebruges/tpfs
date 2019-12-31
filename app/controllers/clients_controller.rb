@@ -8,6 +8,7 @@ class ClientsController < ApplicationController
 
   def show
     add_breadcrumb @client.full_name
+    @client_assessments = @client.assessments.order('created_at desc')
     @client_plans = @client.plans.active.order(:expires_on)
     @client_sessions = @client_plans.flat_map(&:sessions)
   end

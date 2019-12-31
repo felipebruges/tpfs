@@ -10,7 +10,9 @@
         <th scope='col'>Documento</th>
         <th scope='col'>Teléfono</th>
         <th scope='col'>Referencias</th>
-        <th scope='col'></th>
+        <% unless current_user.trainer? %>
+          <th scope='col'></th>
+        <% end %>
       </tr>
     </thead>
     <tbody>
@@ -21,9 +23,11 @@
           <td><%= trainer.document_id %></td>
           <td><%= trainer.phone %></td>
           <td><span class='badge badge-secondary'><%= trainer.references.size %></span></td>
-          <td class='text-center'>
-            <%= edit_resource_link('user-edit', edit_trainer_path(trainer)) %>
-          </td>
+          <% unless current_user.trainer? %>
+            <td class='text-center'>
+              <%= edit_resource_link('user-edit', edit_trainer_path(trainer)) %>
+            </td>
+          <% end %>
         </tr>
       <% end %>
     </tbody>

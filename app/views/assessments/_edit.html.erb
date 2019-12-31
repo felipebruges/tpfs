@@ -29,7 +29,6 @@
         </button>
       </div>
       <%= form_with model: assessment, local: true do |f| %>
-        <%= f.hidden_field :user_id, value: current_user.id, id: "assessment_user_id_#{assessment.id}" %>
         <div class='modal-body'>
           <div class='form-group p-3'>
             <strong><%= f.label :title, '* Título', id: "assessment_title_#{assessment.id}" %></strong>

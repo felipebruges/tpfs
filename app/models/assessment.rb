@@ -32,6 +32,11 @@ class Assessment < ApplicationRecord
     I18n.localize(created_at, format: format_year_op)
   end
 
+  def created_at_with_format_and_time
+    format_year_op = created_at.year == Time.current.year ? '%d/%^b %I:%M %p' : '%d/%^b/%Y %I:%M %p'
+    I18n.localize(created_at, format: format_year_op)
+  end
+
   def updated_at_with_format
     format_year_op = created_at.year == Time.current.year ? '%d/%^b %I:%M %p' : '%d/%^b/%Y %I:%M %p'
     I18n.localize(created_at, format: format_year_op)

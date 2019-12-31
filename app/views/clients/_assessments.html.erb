@@ -1,5 +1,5 @@
 <div class='accordion mt-4 <%= 'border-bottom' if @client.assessments.size == 1 %>' id='accordion-client-assessments'>
-  <% @client.assessments.each_with_index do |assessment, index| %>
+  <% @client_assessments.each_with_index do |assessment, index| %>
     <div class='card'>
       <div class='card-header' id='accordion-assessment-<%= assessment.id %>'>
         <button
@@ -25,6 +25,10 @@
           <% elsif assessment.author.trainer? %>
             <%= link_to assessment.author.full_name, trainer_path(assessment.author) %>
           <% end %>
+        </span>
+        &nbsp;
+        <span class='badge badge-secondary' title="<%= assessment.created_at_with_format_and_time %>">
+          <%= assessment.created_at_with_format %>
         </span>
       </div>
       <div

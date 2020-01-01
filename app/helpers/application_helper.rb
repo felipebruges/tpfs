@@ -109,6 +109,11 @@ module ApplicationHelper
     item
   end
 
+  def current_user_can_update_trainer?(trainer)
+    return false if current_user.trainer? && current_user.id != trainer.id
+    return true
+  end
+
   private
 
   def resource_action_icon

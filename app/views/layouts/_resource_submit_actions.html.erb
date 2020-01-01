@@ -1,7 +1,8 @@
 <% resource_submit = build_resource_submit(resource) %>
+<% trainer_restriction = @trainer && current_user.id == @trainer.id %>
 
 <div class='row'>
-  <% column_offset = @edit_action ? 'offset-md-2' : 'offset-md-4' %>
+  <% column_offset = @edit_action && !trainer_restriction ? 'offset-md-2' : 'offset-md-4' %>
   <div class='form-group mb-0 py-3 col-md-4 <%= column_offset %>'>
     <%= button_tag type: :submit, class: 'btn btn-primary btn-block' do %>
       <% if @edit_action %>
@@ -13,7 +14,7 @@
       <% end %>
     <% end %>
   </div>
-  <% if @edit_action %>
+  <% if @edit_action && !trainer_restriction %>
     <div class='form-group mb-0 py-3 col-md-4'>
       <% confirm_prompt =
         "Confirmar eliminar #{localized_resource_name} #{resource_submit.resource_handle}?"

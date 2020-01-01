@@ -1,7 +1,7 @@
 class TrainersController < ApplicationController
   add_breadcrumb 'Entrenadores', :trainers_url
   before_action :get_trainer, only: %i[show edit update destroy]
-  before_action :trainer_cannot_edit_trainer, only: %i[new create edit update destroy]
+  before_action :restrict_trainers, only: %i[new create destroy]
 
   def index
     @trainers = User.trainer.order(:created_at).page(params[:page]).per(params[:per])
@@ -26,11 +26,13 @@ class TrainersController < ApplicationController
   end
 
   def edit
+    trainer_can_self_edit
     add_breadcrumb @trainer.full_name
     @edit_action = true
   end
 
   def update
+    trainer_can_self_edit
     add_breadcrumb @trainer.full_name
     if @trainer.update_attributes(trainer_params)
       redirect_to trainer_url(@trainer), notice: 'Entrenador actualizado exitósamente.'
@@ -71,9 +73,19 @@ class TrainersController < ApplicationController
     )
   end
 
-  def trainer_cannot_edit_trainer
+  def restrict_trainers
     if current_user.trainer?
-      redirect_to trainers_url, notice: 'Acceso no autorizado'
+      permission_bounce
     end
+  end
+
+  def trainer_can_self_edit
+    unless helpers.current_user_can_update_trainer?(@trainer)
+      permission_bounce
+    end
+  end
+
+  def permission_bounce
+    redirect_to trainers_url, notice: 'Acceso no autorizado'
   end
 end

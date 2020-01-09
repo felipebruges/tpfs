@@ -1,0 +1,35 @@
+<% grouped_sessions = sessions.group_by(&:training_session_plan).sort_by{ |plan, sessions| plan.expires_on }.reverse %>
+<% grouped_sessions.each.with_index do |(plan, sessions), index| %>
+
+  <%= content_tag :hr if index != 0 %>
+
+  <span class='h4 align-middle'>
+    <span class="text-<%= plan.active ? 'success' : 'secondary' %>" title='<%= plan.active ? 'Activo' : 'Inactivo' %>'>
+      <%= plan.active ? icon('far', 'check-circle') : icon('far', 'times-circle') %>
+    </span>
+    <%= link_to plan.reference, training_session_plan_path(plan) %>
+  </span>
+  &nbsp;
+
+  <% if plan.expires_on.past? %>
+    <% title = 'Expiró' %>
+    <% icon_type = 'far' %>
+  <% else %>
+    <% title = 'Expira' %>
+    <% icon_type = 'fas' %>
+  <% end %>
+  <span class='badge badge-secondary align-middle' title='<%= title %>'>
+    <%= icon(icon_type, 'clock') %> <%= plan.expires_on_short_format %>
+  </span>
+
+  <%= link_to trainer_path(plan.trainer), class: 'badge-hover' do %>
+    <span class='badge badge-primary' title='Entrenador'>
+      <%= icon('fas', 'user-ninja') %> <%= plan.trainer.full_name.upcase %>
+    </span>
+  <% end %>
+
+  <%= render 'training_session_plans/sessions_cards', sessions: sessions %>
+
+  <br>
+
+<% end %>

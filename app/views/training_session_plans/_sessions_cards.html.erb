@@ -1,0 +1,9 @@
+<% session_index = 0 %>
+<% sessions.each_slice(3) do |sessions| %>
+  <div class='row'>
+    <% sessions.each do |session| %>
+      <% session_index += 1 %>
+      <%= render 'training_session_plans/session', session: session, session_index: session_index %>
+    <% end %>
+  </div>
+<% end %>

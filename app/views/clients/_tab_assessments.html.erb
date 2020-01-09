@@ -1,0 +1,60 @@
+<%= render 'new_assessment_modal', client: @client %>
+
+<div class='card'>
+  <div class='card-header'>
+    <h2>
+      <%= @client.full_name %>&nbsp;&nbsp;
+      <span data-toggle='modal' data-target='#client_new_assessment_<%= session.id %>'>
+        <%= button_tag(
+          icon('far', 'file'),
+          class: 'btn btn-sm btn-outline-primary',
+          title: 'Nueva Valoración',
+          data: { toggle: 'tooltip', placement: 'top' }
+        ) %>
+      </span>
+    </h2>
+  </div>
+  <% if @assessments.empty? %>
+    <div class='card-body text-center my-4'>
+      <caption>
+        <small>En el momento no existen Valoraciones para <%= @client.full_name %>.</small>
+      </caption>
+    </div>
+  <% end %>
+  <% @assessments.each do |assessment| %>
+    <div class='card-body'>
+      <ul class='list-group'>
+        <li class='list-group-item'>
+          <span class='h5 align-middle mb-0'>
+            <small><strong>
+              <%= I18n.t(
+                "activerecord.attributes.#{assessment.author.role}.resource"
+              ).upcase %>:
+            </strong></small>
+            <% if assessment.author.user? %>
+              &nbsp;<%= icon('fas fa-xs', 'user') %>
+              <span data-toggle='tooltip' data-placement='top' title='<%= assessment.author.email %>'>
+                <%= assessment.author.full_name %>
+              </span>
+            <% elsif assessment.author.trainer? %>
+              &nbsp;<%= icon('fas fa-xs', 'user-ninja') %>
+              <%= link_to assessment.author.full_name, trainer_path(assessment.author) %>
+            <% end %>
+          </span>
+          &nbsp;
+          <span class='badge badge-secondary'>
+            <%= assessment.created_at_with_format_and_time %>
+          </span>
+        </li>
+        <li class='list-group-item'>
+          <strong>Título:</strong>
+          <%= assessment.title %>
+        </li>
+        <li class='list-group-item'>
+          <div class='mb-1'><strong>Descripción:</strong></div>
+          <%= assessment.description %>
+        </li>
+      </ul>
+    </div>
+  <% end %>
+</div>

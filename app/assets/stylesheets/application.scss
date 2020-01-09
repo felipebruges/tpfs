@@ -53,6 +53,18 @@
   color: lighten(black, 50%);
 }
 
-a .badge:hover {
+a.badge-hover:hover .badge-primary {
+  background-color: $primary-darker;
+}
+a.badge-hover.active .badge-primary {
+  background-color: white;
+  color: $primary;
+}
+
+a.badge-hover:hover .badge-secondary {
   background-color: darken($secondary, 10%);
+}
+
+.accordion > .card .card-header {
+  margin-bottom: 0;
 }

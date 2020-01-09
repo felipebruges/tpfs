@@ -19,6 +19,9 @@ class TrainingSession < ApplicationRecord
   validates_presence_of :date_and_time
   validate :date_and_time_in_range
 
+  scope :pending, -> { where('date_and_time > ?', Time.current) }
+  scope :past, -> { where('date_and_time <= ?', Time.current) }
+
   def plan
     training_session_plan
   end

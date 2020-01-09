@@ -1,8 +1,18 @@
+<% if session.date_and_time.past? %>
+  <% if session.attendance.nil? %>
+    <%= render 'training_session_plans/attendance_modal', session: session, session_index: session_index %>
+  <% end %>
+  <%= render 'training_session_plans/new_assessment_modal', session: session, session_index: session_index %>
+  <%= render 'training_session_plans/assessment_modal', session: session, session_index: session_index %>
+<% else %>
+  <% border_highlight = 'border-primary' %>
+<% end %>
+
 <% attendance_item = attendance_item_to_show(session.attendance) %>
 
 <div class='col-md-4 mt-4'>
-  <div class='card'>
-    <div class='card-header'>
+  <div class='card  <%= border_highlight %>'>
+    <div class='card-header  <%= border_highlight %>'>
       <% session_title = "Sesión ##{session_index}" %>
       <h3>
         <% if session.date_and_time.past? %>

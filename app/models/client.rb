@@ -16,7 +16,6 @@
 class Client < ApplicationRecord
   include AppPerson
 
-  belongs_to :trainer, optional: true
   has_many :assessments, dependent: :destroy
   has_many :training_session_plans
 
@@ -29,8 +28,8 @@ class Client < ApplicationRecord
     training_session_plans
   end
 
-  def active_plans
-    plans.active
+  def sessions
+    TrainingSession.where(id: plans.flat_map(&:sessions).pluck(:id))
   end
 
   private

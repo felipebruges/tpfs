@@ -20,11 +20,13 @@
           <td><%= mail_to trainer.email %></td>
           <td><%= trainer.document_id %></td>
           <td><%= trainer.phone %></td>
-          <td><span class='badge badge-secondary'><%= trainer.references.size %></span></td>
           <td class='text-center'>
-          <% if current_user_can_update_trainer?(trainer) %>
-            <%= edit_resource_link('user-edit', edit_trainer_path(trainer)) %>
-          <% end %>
+            <span class='badge badge-secondary'><%= trainer.references.size %></span>
+          </td>
+          <td class='text-center'>
+            <% if current_user_can_update_trainer?(trainer) %>
+              <%= edit_resource_link('user-edit', edit_trainer_path(trainer)) %>
+            <% end %>
           </td>
         </tr>
       <% end %>

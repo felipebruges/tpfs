@@ -1,0 +1,80 @@
+<div class='card'>
+  <div class='card-header'>
+    <h2><%= @client.full_name %></h2>
+  </div>
+  <div class='card-body'>
+    <div class='accordion' id='accordion-client-sessions'>
+
+      <div class='card'>
+        <div class='card-header' id='accordion-sessions-pending'>
+          <button
+            class='btn btn-light btn-sm mr-3'
+            type='button'
+            data-toggle='collapse'
+            data-target='#collapse-sessions-pending'
+            aria-controls='collapse-sessions-pending'
+            aria-expanded='true'
+          >
+            <%= icon('fas', 'caret-right fa-fw fa-caret-up') %>&nbsp;
+            <span class='badge badge-secondary'><%= @sessions.pending.count %></span>&nbsp;
+            <span class='h4 align-middle mb-0'>Pendientes</span>
+          </button>
+        </div>
+        <div
+          id='collapse-sessions-pending'
+          class='collapse show'
+          aria-labelledby='accordion-sessions-pending'
+          data-parent='#accordion-client-sessions'
+        >
+          <div class='card-body'>
+            <% if @sessions.pending.empty? %>
+              <div class='card-body text-center my-4'>
+                <caption>
+                  <small>En el momento no existen Sesiones pendientes para <%= @client.full_name %>.</small>
+                </caption>
+              </div>
+            <% else %>
+              <%= render 'sessions_by_plan', sessions: @sessions.pending %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <div class='card'>
+        <div class='card-header' id='accordion-sessions-past'>
+          <button
+            class='btn btn-light btn-sm mr-3'
+            type='button'
+            data-toggle='collapse'
+            data-target='#collapse-sessions-past'
+            aria-controls='collapse-sessions-past'
+            aria-expanded='false'
+          >
+            <%= icon('fas', 'caret-right fa-fw') %>&nbsp;
+            <span class='badge badge-secondary'><%= @sessions.past.count %></span>&nbsp;
+            <span class='h4 align-middle mb-0'>Vencidas</span>
+          </button>
+        </div>
+        <div
+          id='collapse-sessions-past'
+          class='collapse'
+          aria-labelledby='accordion-sessions-past'
+          data-parent='#accordion-client-sessions'
+        >
+          <div class='card-body'>
+            <% if @sessions.past.empty? %>
+              <div class='card-body text-center my-4'>
+                <caption>
+                  <small>En el momento no existen Sesiones vencidas para <%= @client.full_name %>.</small>
+                </caption>
+              </div>
+            <% else %>
+              <%= render 'sessions_by_plan', sessions: @sessions.past %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

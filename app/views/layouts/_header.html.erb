@@ -18,39 +18,48 @@
 
   <div class='collapse navbar-collapse' id='navbarSupportedContent'>
     <div class='navbar-nav ml-auto'>
-      <div class='nav-item dropdown'>
+      <% header_items.each do |menu_item| %>
+        <li class="nav-item <%= 'active' if menu_item.current_controller %>">
+          <%= link_to menu_item.path, class: 'nav-link' do %>
+            <%= icon('fas fa-sm', menu_item.icon) %>&nbsp; <%= menu_item.text %>&nbsp;
+          <% end %>
+        </li>
+      <% end %>
+
+      <li class='nav-item'>
+        <% title = "Sesión iniciada como #{current_user.email}" %>
         <a
-          id='navbarDropdownMenuLink'
-          href='#'
-          class='nav-link dropdown-toggle'
-          role='button'
-          data-toggle='dropdown'
-          aria-haspopup='true'
-          aria-expanded='false'
+          class='nav-link d-lg-none'
+          href='javascript:;'
+          aria-disabled='true'
         >
           <%= icon('fas fa-sm', 'user-circle') %>&nbsp; <%= current_user.email %>
         </a>
-        <div class='dropdown-menu' aria-labelledby='navbarDropdownMenuLink'>
-          <% header_items.each do |menu_item| %>
-            <%= link_to(
-              menu_item.path,
-              class: "dropdown-item #{'active' if menu_item.current_controller}"
-            ) do %>
-              <%= icon('fas fa-sm', menu_item.icon) %>&nbsp; <%= menu_item.text %>&nbsp;
-            <% end %>
-          <% end %>
+        <a
+          class='nav-link d-none d-lg-block'
+          href='javascript:;'
+          aria-disabled='true'
+          data-toggle='tooltip'
+          title='<%= title %>'
+        >
+          <%= icon('fas fa-sm', 'user-circle') %>&nbsp;
+        </a>
+      </li>
 
-          <div class='dropdown-divider'></div>
-
-          <%= link_to(
-            destroy_user_session_path,
-            class: 'dropdown-item',
-            method: :delete
-          ) do %>
-            <%= icon('fas fa-sm', 'sign-out-alt') %>&nbsp; Cerrar sesión
-          <% end %>
-        </div>
-      </div>
+      <li class='nav-item'>
+        <%= link_to destroy_user_session_path,
+            class: 'nav-link d-lg-none',
+            method: :delete do %>
+          <%= icon('fas fa-sm', 'sign-out-alt') %>&nbsp; Cerrar sesión
+        <% end %>
+        <%= link_to destroy_user_session_path,
+            class: 'nav-link d-none d-lg-block',
+            'data-toggle': 'tooltip',
+            title: 'Cerrar sesión',
+            method: :delete do %>
+          <%= icon('fas fa-sm', 'sign-out-alt') %>
+        <% end %>
+      </li>
     </div>
   </div>
 </nav>

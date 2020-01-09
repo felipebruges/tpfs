@@ -17,6 +17,7 @@
     </thead>
     <tbody>
       <% @clients.each do |client|%>
+        <%= render 'new_assessment_modal', client: client, from_index: true %>
         <tr>
           <td><%= link_to client.full_name, client_path(client) %></td>
           <td><%= mail_to client.email %></td>
@@ -24,13 +25,27 @@
           <td><%= client.phone %></td>
           <td><%= client.health_provider %></td>
           <td class='text-center'>
-            <span class='badge badge-primary'>
-              <%= client.sessions.pending.count %>/<%= client.sessions.past.count %>
-            </span>
+            <%= link_to client_path(client, active: 'sessions'), class: 'badge-hover' do %>
+              <span class='badge badge-primary'>
+                <%= client.sessions.pending.size %>/<%= client.sessions.past.size %>
+              </span>
+            <% end %>
           </td>
           <td class='text-center'>
-            <span class='badge badge-secondary'>
-              <%= client.assessments.count %>
+            <%= link_to client_path(client, active: 'assessments'), class: 'badge-hover' do %>
+              <span class='badge badge-secondary'>
+                <%= client.assessments.size %>
+              </span>
+            <% end %>
+            &nbsp;
+            <span data-toggle='modal' data-target='#client_new_assessment_<%= client.id %>'>
+              <%= link_to(
+                icon('far', 'file'),
+                'javascript:;',
+                class: 'align-middle',
+                title: 'Nueva Valoración',
+                data: { toggle: 'tooltip', placement: 'top' }
+              ) %>
             </span>
           </td>
           <td class='text-center'>

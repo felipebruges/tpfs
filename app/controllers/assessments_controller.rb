@@ -57,8 +57,11 @@ class AssessmentsController < ApplicationController
     if request.referer.include?('plan')
       training_session_plan_url(@assessment.assessed.plan)
     elsif request.referer.include?('client')
+      return clients_url if params[:assessment][:from_index] == true
       return client_url(@assessment.client, active: 'assessments') if @assessment.client_id.present?
       client_url(@assessment.assessed.plan.client, active: 'assessments')
+    else
+      root_url
     end
   end
 

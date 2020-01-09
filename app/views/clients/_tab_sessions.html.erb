@@ -16,7 +16,7 @@
             aria-expanded='true'
           >
             <%= icon('fas', 'caret-right fa-fw fa-caret-up') %>&nbsp;
-            <span class='badge badge-secondary'><%= @sessions.pending.count %></span>&nbsp;
+            <span class='badge badge-secondary'><%= @sessions.pending.size %></span>&nbsp;
             <span class='h4 align-middle mb-0'>Pendientes</span>
           </button>
         </div>
@@ -51,7 +51,7 @@
             aria-expanded='false'
           >
             <%= icon('fas', 'caret-right fa-fw') %>&nbsp;
-            <span class='badge badge-secondary'><%= @sessions.past.count %></span>&nbsp;
+            <span class='badge badge-secondary'><%= @sessions.past.size %></span>&nbsp;
             <span class='h4 align-middle mb-0'>Vencidas</span>
           </button>
         </div>

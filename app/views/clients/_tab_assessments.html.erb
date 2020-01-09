@@ -4,7 +4,7 @@
   <div class='card-header'>
     <h2>
       <%= @client.full_name %>&nbsp;&nbsp;
-      <span data-toggle='modal' data-target='#client_new_assessment_<%= session.id %>'>
+      <span data-toggle='modal' data-target='#client_new_assessment_<%= @client.id %>'>
         <%= button_tag(
           icon('far', 'file'),
           class: 'btn btn-sm btn-outline-primary',

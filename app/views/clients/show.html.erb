@@ -13,7 +13,7 @@
       <small><strong>
         SESIONES &nbsp;
         <span class='badge badge-primary badge-pill'>
-          <%= @sessions.pending.count %> / <%= @sessions.past.count %>
+          <%= @sessions.pending.size %>/<%= @sessions.past.size %>
         </span>
       </strong></small>
     <% end %>

@@ -53,6 +53,10 @@
   color: lighten(black, 50%);
 }
 
+a.badge-hover:hover {
+  text-decoration: none;
+}
+
 a.badge-hover:hover .badge-primary {
   background-color: $primary-darker;
 }

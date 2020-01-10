@@ -10,18 +10,13 @@
     <div class='modal-content'>
       <div class='modal-header'>
         <h5 class='modal-title' id='show_<%= assessment.id %>_label'>
-          <strong>Para:</strong>
+          <strong>Para:</strong>&nbsp;
           <% if assessment.assessed.class.to_s == 'TrainingSession' %>
-            <small><strong>
-              <%= I18n.t("activerecord.attributes.training_session.resource").upcase %>
-              #<%= assessment.assessed.build_index %>
-            </strong></small>
-            (<%= link_to assessment.assessed.plan.reference, training_session_plan_path(assessment.assessed.plan) %>)
+            <small title='Sesión'><%= icon 'fas', 'calendar-day' %></small> #<%= assessment.assessed.build_index %>
+            <%= link_to assessment.assessed.plan.reference, training_session_plan_path(assessment.assessed.plan) %>
           <% elsif assessment.assessed.class.to_s == 'Client' %>
-            <small><strong>
-              <%= I18n.t("activerecord.attributes.client.resource").upcase %>
-            </strong></small>
-            (<%= link_to assessment.assessed.full_name, client_path(assessment.assessed) %>)
+            <small title='Cliente'><%= icon 'fas', 'user' %></small>&nbsp;
+            <%= link_to assessment.assessed.full_name, client_path(assessment.assessed) %>
           <% end %>
         </h5>
         <button type='button' class='close' data-dismiss='modal' aria-label='Close'>
@@ -31,18 +26,14 @@
       <div class='modal-body'>
         <ul class='list-group'>
           <li class='list-group-item'>
-            <strong>Por:</strong>
-            <small><strong>
-              <%= I18n.t(
-                "activerecord.attributes.#{assessment.author.role}.resource"
-              ).upcase %>
-            </strong></small>
             <% if assessment.author.user? %>
+            <small title='Usuario'><%= icon 'fas', 'user-circle' %></small>&nbsp;
               <span data-toggle='tooltip' data-placement='top' title='<%= assessment.author.email %>'>
-                (<%= assessment.author.full_name %>)
+                <%= assessment.author.full_name %>
               </span>
             <% elsif assessment.author.trainer? %>
-              (<%= link_to assessment.author.full_name, trainer_path(assessment.author) %>)
+              <small title='Entrenador'><%= icon 'fas', 'user-ninja' %></small>&nbsp;
+              <%= link_to assessment.author.full_name, trainer_path(assessment.author) %>
             <% end %>
           </li>
           <li class='list-group-item'>

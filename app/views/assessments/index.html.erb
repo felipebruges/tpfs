@@ -40,41 +40,33 @@
       <% @assessments.each do |assessment|%>
         <tr>
           <td>
-            <small><strong>
-              <%= I18n.t(
-                "activerecord.attributes.#{assessment.author.role}.resource"
-              ).upcase %>:
-            </strong></small>
             <% if assessment.author.user? %>
+              <small title='Usuario'><%= icon 'fas', 'user-circle' %></small>&nbsp;
               <span data-toggle='tooltip' data-placement='top' title='<%= assessment.author.email %>'>
                 <%= assessment.author.full_name %>
               </span>
             <% elsif assessment.author.trainer? %>
+            <small title='Entrenador'><%= icon 'fas', 'user-ninja' %></small>&nbsp;
               <%= link_to assessment.author.full_name, trainer_path(assessment.author) %>
             <% end %>
           </td>
           <td>
             <% if assessment.assessed.class.to_s == 'TrainingSession' %>
-              <small><strong>
-                <%= I18n.t("activerecord.attributes.training_session.resource").upcase %>:
-              </strong></small>
-              #<%= assessment.assessed.build_index %>
+              <small title='Sesión'><%= icon 'fas', 'calendar-day' %></small> #<%= assessment.assessed.build_index %>
               (<%= link_to assessment.assessed.plan.reference, training_session_plan_path(assessment.assessed.plan) %>)
             <% elsif assessment.assessed.class.to_s == 'Client' %>
-              <small><strong>
-                <%= I18n.t("activerecord.attributes.client.resource").upcase %>:
-              </strong></small>
+              <small title='Cliente'><%= icon 'fas', 'user' %></small>&nbsp;
               <%= link_to assessment.assessed.full_name, client_path(assessment.assessed) %>
             <% end %>
           </td>
           <td><%= assessment.title.truncate(30) %></td>
-          <td><%= assessment.description.truncate(20) %></td>
+          <td title='<%= assessment.description %>'><%= assessment.description.truncate(20) %></td>
           <td><%= assessment.created_at_with_format %></td>
           <td class='text-center'>
             <span data-toggle='modal' data-target='#show_<%= assessment.id %>'>
               <%= link_to(
                 icon('fas', 'file-alt'),
-                '#',
+                'javascript:;',
                 title: 'Leer',
                 data: { toggle: 'tooltip', placement: 'top' }
               ) %>

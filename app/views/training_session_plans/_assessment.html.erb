@@ -1,17 +1,13 @@
 <ul class='list-group <%= 'mb-4' unless size == index + 1 %>'>
   <li class='list-group-item'>
-    <strong>Por:</strong>
-    <small><strong>
-      <%= I18n.t(
-        "activerecord.attributes.#{assessment.author.role}.resource"
-      ).upcase %>
-    </strong></small>
     <% if assessment.author.user? %>
+      <small title='Usuario'><%= icon 'fas', 'user-circle' %></small>&nbsp;
       <span data-toggle='tooltip' data-placement='top' title='<%= assessment.author.email %>'>
-        (<%= assessment.author.full_name %>)
+        <%= assessment.author.full_name %>
       </span>
     <% elsif assessment.author.trainer? %>
-      (<%= link_to assessment.author.full_name, trainer_path(assessment.author) %>)
+      <small title='Entrenador'><%= icon 'fas', 'user-ninja' %></small>&nbsp;
+      <%= link_to assessment.author.full_name, trainer_path(assessment.author) %>
     <% end %>
   </li>
   <li class='list-group-item'>

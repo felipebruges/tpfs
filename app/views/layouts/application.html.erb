@@ -3,7 +3,7 @@
   <head>
     <meta charset='utf-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1, shrink-to-fit=no'>
-    <title>TPFS</title>
+    <title><%= get_page_title %> - TPFS</title>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= stylesheet_link_tag 'application', media: 'all' %>
@@ -11,7 +11,7 @@
     <%= favicon_link_tag 'favicon.png' %>
   </head>
   <% if user_signed_in? %>
-    <body class='app-inside'>
+    <body class='app-inside mb-5'>
       <%= render 'layouts/header' if user_signed_in? %>
       <%= render 'layouts/flash_messages' -%>
       <div class='container min-h-100 py-4'>

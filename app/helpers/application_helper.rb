@@ -114,6 +114,10 @@ module ApplicationHelper
     return true
   end
 
+  def get_page_title
+     I18n.t "activerecord.attributes.#{controller.controller_name.singularize}.resource_plural"
+  end
+
   private
 
   def resource_action_icon

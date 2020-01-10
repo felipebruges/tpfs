@@ -47,6 +47,7 @@ en:
     attributes:
       user:
         resource: Usuario
+        resource_plural: Usuarios
         first_names: Nombres
         last_names: Apellidos
         document_id: Documento
@@ -57,18 +58,22 @@ en:
         password_confirmation: Confirmar contraseña
       trainer:
         resource: Entrenador
+        resource_plural: Entrenadores
       client:
         resource: Cliente
+        resource_plural: Clientes
         first_names: Nombres
         last_names: Apellidos
         document_id: Documento
       trainer_references:
         resource: Referencia
+        resource_plural: Referencias
         first_names: Nombres de referencia
         last_names: Apellidos de referencia
         phone: Teléfono de referencia
       training_session_plan:
         resource: Plan
+        resource_plural: Planes
         reference: Referencia
         client: Cliente
         trainer: Entrenador
@@ -77,12 +82,14 @@ en:
         training_sessions_date_and_time: Fecha y hora
       training_session:
         resource: Sesión
+        resource_plural: Sesiones
         training_session_plan: Plan
         date_and_time: Fecha y hora
       training_sessions:
         date_and_time: Fecha y hora de sesión
       assessment:
         resource: Valoración
+        resource_plural: Valoraciones
         title: Título
         description: Descripción
 

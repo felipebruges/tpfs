@@ -26,18 +26,13 @@
       <ul class='list-group'>
         <li class='list-group-item'>
           <span class='h5 align-middle mb-0'>
-            <small><strong>
-              <%= I18n.t(
-                "activerecord.attributes.#{assessment.author.role}.resource"
-              ).upcase %>:
-            </strong></small>
             <% if assessment.author.user? %>
-              &nbsp;<%= icon('fas fa-xs', 'user') %>
+              <small title='Usuario'><%= icon 'fas', 'user-circle' %></small>&nbsp;
               <span data-toggle='tooltip' data-placement='top' title='<%= assessment.author.email %>'>
                 <%= assessment.author.full_name %>
               </span>
             <% elsif assessment.author.trainer? %>
-              &nbsp;<%= icon('fas fa-xs', 'user-ninja') %>
+              <small title='Entrenador'><%= icon 'fas', 'user-ninja' %></small>&nbsp;
               <%= link_to assessment.author.full_name, trainer_path(assessment.author) %>
             <% end %>
           </span>

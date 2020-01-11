@@ -1,0 +1,24 @@
+<span>Por</span>
+
+<div class='dropdown float-right'>
+  <button
+    class='btn btn-primary btn-sm dropdown-toggle'
+    type='button'
+    id='dropdownMenuButtonFrom'
+    data-toggle='dropdown'
+    aria-haspopup='true'
+    aria-expanded='false'
+    data-boundary='viewport'
+  >
+    <%= icon 'fas fa-xs', 'filter' %>
+    <%= icon 'fas fa-xs', 'exclamation' if @author %>
+  </button>
+  <div class='dropdown-menu' aria-labelledby='dropdownMenuButtonFrom'>
+    <% @possible_from.each do |author| %>
+      <% active = @author && author.id == @author.id ? 'active' : nil %>
+      <%= link_to author.path, class: "dropdown-item #{active}" do %>
+        <%= icon 'fas fa-xs', author.icon %>&nbsp; <%= author.full_name %>
+      <% end %>
+    <% end %>
+  </div>
+</div>

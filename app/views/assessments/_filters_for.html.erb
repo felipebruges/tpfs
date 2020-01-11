@@ -1,0 +1,26 @@
+<span>Para</span>
+
+<div class='dropdown float-right'>
+  <button
+    class='btn btn-primary btn-sm dropdown-toggle'
+    type='button'
+    id='dropdownMenuButtonFor'
+    data-toggle='dropdown'
+    aria-haspopup='true'
+    aria-expanded='false'
+    data-boundary='viewport'
+  >
+    <%= icon 'fas fa-xs', 'filter' %>
+    <%= icon 'fas fa-xs', 'exclamation' if @assessed %>
+  </button>
+  <div class='dropdown-menu' aria-labelledby='dropdownMenuButtonFor'>
+    <% @possible_for.each do |assessed| %>
+      <% active = @assessed && assessed.id == @assessed.id && assessed.type == @assessed.class.to_s ?
+                  'active' :
+                  nil %>
+      <%= link_to assessed.path, class: "dropdown-item #{active}" do %>
+        <%= icon 'fas fa-xs', assessed.icon %>&nbsp; <%= assessed.reference %>
+      <% end %>
+    <% end %>
+  </div>
+</div>

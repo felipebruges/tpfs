@@ -32,6 +32,10 @@ class Client < ApplicationRecord
     TrainingSession.where(id: plans.flat_map(&:sessions).pluck(:id))
   end
 
+  def reference
+    full_name
+  end
+
   private
 
   def format_document_id

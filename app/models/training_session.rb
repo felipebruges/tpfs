@@ -45,6 +45,10 @@ class TrainingSession < ApplicationRecord
     date_and_time.strftime('%I:%M %p')
   end
 
+  def reference
+    "Sesión ##{build_index} (#{plan.reference})"
+  end
+
   # THIS IS DIRTY AND LAZY !!!
   def build_index
     index = 0

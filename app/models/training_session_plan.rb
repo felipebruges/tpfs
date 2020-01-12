@@ -61,6 +61,10 @@ class TrainingSessionPlan < ApplicationRecord
     training_sessions_limit == training_sessions_count
   end
 
+  def sessions_expired?
+    sessions.map(&:date_and_time).all?{ |date_and_time| date_and_time.past? }
+  end
+
   def create_ics
     ical = Icalendar::Calendar.new
     sessions.each_with_index do |session, index|

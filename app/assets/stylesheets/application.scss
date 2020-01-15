@@ -14,6 +14,7 @@
 
  $primary: #720000;
  $primary-darker: #3d0000;
+ $soft-gray: #e9ecef;
 
 @import "font-awesome-sprockets";
 @import "font-awesome";
@@ -71,4 +72,29 @@ a.badge-hover:hover .badge-secondary {
 
 .accordion > .card .card-header {
   margin-bottom: 0;
+}
+
+.simple-calendar {
+  th {
+    text-align: center;
+    background-color: $soft-gray;
+    width: 14.2857142857143%;
+  }
+
+  td {
+    height: 100px;
+    vertical-align: top;
+  }
+
+  .day {
+    color: lighten(black, 20%);
+  }
+
+  .today {
+    background-color: $soft-gray;
+  }
+
+  .prev-month, .next-month {
+    color: lighten(black, 70%);
+  }
 }

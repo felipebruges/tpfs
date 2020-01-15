@@ -1,0 +1,34 @@
+<%= month_calendar(events: @sessions, attribute: :date_and_time) do |date, sessions| %>
+
+  <div><%= date.day %></div>
+
+  <div class='list-group list-group-flush mt-2'>
+    <% sessions.each do |session| %>
+      <%= link_to(
+            training_session_plan_path(session.plan),
+            class: 'list-group-item list-group-item-action px-2') do %>
+
+              <span
+                class="mr-1 text-<%= session.date_and_time.past? ? 'secondary' : 'success' %>"
+                data-toggle='tooltip'
+                title="<%= session.date_and_time.past? ? 'Sesión vencida' : 'Sesión pendiente' %>">
+                <%= session.date_and_time.past? ? icon('far', 'times-circle') : icon('far', 'check-circle') %>
+              </span>
+              <span class='mr-1' data-toggle='tooltip' title='<%= session.reference %>'>
+                <%= icon 'fas fa-sm', 'calendar-day' %>
+              </span>
+              <span class='mr-1' data-toggle='tooltip' title='Cliente: <%= session.plan.client.full_name %>'>
+                <%= icon 'fas fa-sm', 'user' %>
+              </span>
+              <span class='mr-1' data-toggle='tooltip' title='Entrenador: <%= session.plan.trainer.full_name %>'>
+                <%= icon 'fas fa-sm', 'user-ninja' %>
+              </span>
+              <span class='mr-1' data-toggle='tooltip' title='Hora: <%= session.time %>'>
+                <%= icon 'fas fa-sm', 'clock' %>
+              </span>
+
+      <% end %>
+    <% end %>
+  </div>
+
+<% end %>

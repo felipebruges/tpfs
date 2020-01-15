@@ -32,6 +32,8 @@ module Tpfs
 
     config.time_zone = 'America/Bogota'
 
+    config.beginning_of_week = :monday
+
     # Skip HTML wrapper for resource errors
     config.action_view.field_error_proc = Proc.new { |html_tag, instance|
       "#{html_tag}".html_safe

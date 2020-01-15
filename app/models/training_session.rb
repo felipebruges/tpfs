@@ -49,6 +49,10 @@ class TrainingSession < ApplicationRecord
     "Sesión ##{build_index} (#{plan.reference})"
   end
 
+  def reference_short
+    "##{build_index} #{plan.reference}"
+  end
+
   # THIS IS DIRTY AND LAZY !!!
   def build_index
     index = 0

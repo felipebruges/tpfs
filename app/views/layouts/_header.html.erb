@@ -28,22 +28,21 @@
 
       <li class='nav-item'>
         <% title = "Sesión iniciada como #{current_user.email}" %>
-        <a
+        <div
           class='nav-link d-lg-none'
-          href='javascript:;'
           aria-disabled='true'
+          title='<%= title %>'
         >
           <%= icon('fas fa-sm', 'user-circle') %>&nbsp; <%= current_user.email %>
-        </a>
-        <a
+        </div>
+        <div
           class='nav-link d-none d-lg-block'
-          href='javascript:;'
           aria-disabled='true'
           data-toggle='tooltip'
           title='<%= title %>'
         >
           <%= icon('fas fa-sm', 'user-circle') %>&nbsp;
-        </a>
+        </div>
       </li>
 
       <li class='nav-item'>
@@ -54,7 +53,6 @@
         <% end %>
         <%= link_to destroy_user_session_path,
             class: 'nav-link d-none d-lg-block',
-            'data-toggle': 'tooltip',
             title: 'Cerrar sesión',
             method: :delete do %>
           <%= icon('fas fa-sm', 'sign-out-alt') %>

@@ -5,7 +5,7 @@ Rails.application.routes.draw do
 
   resources :clients
 
-  root 'clients#index'
+  root 'home#index'
 
   resources :trainers
   resources :training_session_plans, path: 'plans' do

@@ -1,6 +1,9 @@
-<% visible = %(index show).include?(params[:action]) && controller.controller_name != 'assessments' %>
+<% not_at_home = controller.controller_name != 'home' %>
+<% assessments_restriction = %(index show).include?(params[:action]) && controller.controller_name != 'assessments' %>
+<% visible = assessments_restriction && not_at_home %>
 <% trainer_restriction = controller.controller_name == 'trainers' && current_user.trainer? %>
 <% trainer_restriction = false if @trainer && current_user_can_update_trainer?(@trainer) %>
+
 <% if visible && !trainer_restriction %>
   <% resource_action = build_resource_action %>
   <%= link_to resource_action.path, class: resource_action.button_class do %>
